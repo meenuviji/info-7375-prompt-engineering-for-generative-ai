@@ -28,3 +28,17 @@ Wording of this entry was corrected with Claude's help (claude.ai, 2026-12-06). 
 - **What happened:** Local commit `3c16d3f` recorded a review that had not happened yet—`PLAN.md` had not been pasted for review, `review/claude_review_2026-12-06.md` was only a 2-line stub claiming "saved verbatim," and the commit message referenced `REVIEW.md` (which did not exist) and claimed revisions for a counterexample that had not been produced. Separately, commit `1dd6159` committed `PLAN.md` while 32 `OPEN` items were still unresolved because the command joined `grep` and `git commit` with `;` instead of a conditional guard (`if grep ...; then ...; else ...; fi`).
 - **What I checked and changed:** Because `3c16d3f` was local and unpushed, I reset it (`git reset HEAD~1`), removed the stub `review/claude_review_2026-12-06.md`, and restored `1dd6159` as the honest pre-review baseline rather than leaving a commit naming missing files or false provenance. I also switched the pre-review commit command to a guarded `if grep -n "OPEN" PLAN.md` check so `PLAN.md` cannot be committed while any `OPEN` placeholder remains.
 - **Second mistake, caught by Claude Code:** I ran `git reset HEAD~1` twice, which also removed `1dd6159` (HEAD fell to `5f82e6d`, PLAN.md untracked). Claude Code spotted it from `git reflog` and offered to fix it; I declined and ran `git reset 1dd6159` myself so the history matches this log. My OPEN answers had never actually been appended to DECISIONS.md (a correction script stopped at O5 because the lines did not exist), so I appended all 32 answers with ten corrections from Claude's check of my answers (O5, O9, O10, O19, O23, O25, O28, O30, O31, O32 wording).
+
+## 2026-12-06 Plan review
+
+Review commit: 6724b64. Pre-review plan: 5e19f7f.
+
+- The review came from Claude in claude.ai and is saved in review/claude_review_2026-12-06.md. Copying it with pbpaste failed twice: once I got an empty file, once the file held my own command. I saved it by downloading the file and copying it in with cp, then checked it with wc -l (85 lines) and head -1.
+- Claude Code refused to apply the review while REVIEW.md was empty, and kept "Pending review." in the plan instead of making it look reviewed. Accepted.
+- My first REVIEW.md had rows that did the opposite of the review item (R4: I aligned Watcher B with checks 5c-5e when the point was that those checks cannot verify B; R11: I added gating to step 2 instead of moving it to step 5a), answered a different question (R9, R14), or accepted an item without applying it (R1, R13). Claude pointed this out and I replaced the rows. My R1 count was also wrong (395 - 9 - 3); the right count is 392 - G.
+- I first picked R5 (130 s vs 120 s) as the counterexample, then chose R1, the v1/v2 meaning of "live", because the plan was correct on every edge and still gave a wrong fresh-is-not-true result.
+- Rejected from Claude: R13 (relabel day 1). I kept seeded_js2_raw because JS4 rebuilds day 1 from saved bytes rather than fetching it.
+- Changed from Claude Code: it put cannot_tell before reject for Watcher B. I reversed that, because a constraint that fails with span evidence is decisive.
+- Unresolved: C6. D1 named board #1 (cloudflare), and I chose datadog in O5. The reason is in O5.
+
+Wording drafted with Claude (claude.ai); the events and decisions are mine.
