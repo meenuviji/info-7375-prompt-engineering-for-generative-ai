@@ -3,7 +3,7 @@
 Started from: `../js2-loop-tools-diff` (HEAD: `5312b33`, Tue Nov 10 18:09:07 2026 -0500; O1) and `../js3-filter-tool-score` (HEAD: `ef587a5`, Wed Nov 25 21:29:54 2026 -0500; O1)
 Written: 2026-12-06, before any JS4 run
 Reviewer: Claude (claude.ai) as first reviewer; my verification of each criticism is in REVIEW.md; the review is saved verbatim in review/
-Frozen at the review commit
+Frozen at the review commit 8297f96
 
 Sources: `Dn` = DECISIONS.md item n (authoritative). `On` = DECISIONS.md "Answers to OPEN items" item n (authoritative). `R§n` = recon/recon_report.md section n. `F` = FRICTIONAL.md entry 2026-12-06.
 Layout (O2): `memory/`, `runs/<run_id>/`, and `notes/`. Other paths named by the answers: `data/day1/` (O4), `src/` (O7), `rubric_B.md` (O8), `notes/notes.json` (O14), `config/run.json` (O31).
