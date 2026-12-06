@@ -1,0 +1,3 @@
+# Tests only. audit_submission.py itself uses the Python 3.12 standard library.
+# Same pytest pin as js2-loop-tools-diff and js3-filter-tool-score.
+pytest==9.2.0
