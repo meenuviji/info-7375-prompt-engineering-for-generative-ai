@@ -42,3 +42,15 @@ Review commit: 6724b64. Pre-review plan: 5e19f7f.
 - Unresolved: C6. D1 named board #1 (cloudflare), and I chose datadog in O5. The reason is in O5.
 
 Wording drafted with Claude (claude.ai); the events and decisions are mine.
+
+## 2026-12-06 Build A and amendment A1
+
+Build commit: 58605e1. Amendment commit: 3cebaa3. Prompt: prompts/06_memory.md.
+
+- memory v1 holds see memory/seen_postings.json ids from data/day1/. I recomputed the SHA-256 of the day-1 body with shasum and compared it with data/day1/SOURCE.json myself.
+- Reopened decision: Claude Code reported that the "v1" filter code (filter.py, X1-X2) does not implement the FILTER.md it was pinned to (f526811d, X1-X5, implemented in filter_v3.py). I checked this myself with grep counts of X1-X5 in FILTER.md, filter.py and filter_v3.py before accepting it. I recorded it as amendment A1 in PLAN.md section 7, without editing the frozen sections; the auditor's plan_frozen check still passed. A1 also answers C1.
+- Told Claude Code not to add rollback detection, because PREMORTEM.md (ea774d9) predicts the store cannot detect a file-level rollback. It reported the weakness instead, plus a second effect I had not predicted: after a rollback, the next write overwrites versions/v<N+1>.json, deleting the only copy of the dropped state. I will copy versions/ aside before the trigger.
+- Claude Code included a git command in one shell call despite the instruction; it was blocked before running, and it re-ran without it. Noted, not a problem in the result.
+- Unresolved: fetch.py does not follow redirects, which R7 needs. That is handled in prompt B.
+
+Wording drafted with Claude (claude.ai); the checks and decisions are mine.
