@@ -1,3 +1,10 @@
-# Tests only. audit_submission.py itself uses the Python 3.12 standard library.
-# Same pytest pin as js2-loop-tools-diff and js3-filter-tool-score.
+# audit_submission.py and src/ (except the live transport in src/fetch.py) use the Python 3.12 standard library.
+# Tests: same pytest pin as js2-loop-tools-diff and js3-filter-tool-score.
 pytest==9.2.0
+# src/fetch.py (copied from JS2 5312b33) uses requests in its live transport only.
+# Same pins as js2-loop-tools-diff/requirements.txt.
+requests==2.34.2
+certifi==2026.10.23
+charset-normalizer==3.5.2
+idna==3.20
+urllib3==2.8.0

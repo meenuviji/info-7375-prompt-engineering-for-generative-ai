@@ -1,0 +1,6 @@
+{"time": "2026-12-06T23:41:54.185755+00:00", "invocation": "3132799cd60b487ca35435863d12403c", "step": "1", "event": "start", "memory_path": "memory/seen_postings.json", "day1_dir": "data/day1"}
+{"time": "2026-12-06T23:41:54.186058+00:00", "invocation": "3132799cd60b487ca35435863d12403c", "step": "1", "event": "check", "check": "memory_absent", "result": "pass"}
+{"time": "2026-12-06T23:41:54.188935+00:00", "invocation": "3132799cd60b487ca35435863d12403c", "step": "1", "event": "check", "check": "day1_sha256", "result": "pass", "file": "data/day1/greenhouse_datadog_attempt1.body", "sha256": "1d3803ae16c8a672382639a6fd658a6f543680fbf540d9b563b21e179e914d95"}
+{"time": "2026-12-06T23:41:54.199235+00:00", "invocation": "3132799cd60b487ca35435863d12403c", "step": "1", "event": "check", "check": "day1_structure_and_count", "result": "pass", "ids": 395, "ledger_job_count": 395}
+{"time": "2026-12-06T23:41:54.210207+00:00", "invocation": "3132799cd60b487ca35435863d12403c", "step": "1", "event": "write", "file": "memory/seen_postings.json", "expected_version": 0, "new_version": 1, "snapshot": "memory/versions/v1.json", "posting_count": 395}
+{"time": "2026-12-06T23:41:54.210284+00:00", "invocation": "3132799cd60b487ca35435863d12403c", "step": "1", "event": "end", "result": "ok"}

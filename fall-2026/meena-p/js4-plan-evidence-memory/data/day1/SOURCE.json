@@ -1,0 +1,15 @@
+{
+  "run_id": "20261110T203921572430Z",
+  "board": "datadog",
+  "provider": "greenhouse",
+  "ledger_timestamp": "2026-11-10T20:39:24+00:00",
+  "response_sha256": "1d3803ae16c8a672382639a6fd658a6f543680fbf540d9b563b21e179e914d95",
+  "ledger_job_count": 395,
+  "source_path": "js2-loop-tools-diff/output/raw/20261110T203921572430Z/greenhouse_datadog_attempt1.body",
+  "ledger_path": "js2-loop-tools-diff/output/states/datadog.json",
+  "body_file": "greenhouse_datadog_attempt1.body",
+  "bytes": 4918938,
+  "request_time": "unknown",
+  "date_header": null,
+  "evidence_note": "Time is the JS2 ledger timestamp (when JS2 wrote its ledger entry), not an HTTP request time; the saved body has no HTTP Date header (R\u00a72, REVIEW R12)."
+}

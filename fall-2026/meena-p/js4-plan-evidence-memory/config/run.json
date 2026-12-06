@@ -1,0 +1,11 @@
+{
+  "board": "datadog",
+  "max_requests_per_board": 10,
+  "max_total_requests": 20,
+  "max_wall_clock_seconds": 180,
+  "request_timeout_seconds": 10,
+  "allow_list": [
+    {"host": "boards-api.greenhouse.io", "use": "listing", "methods": ["GET"], "credentials": false},
+    {"host": "careers.datadoghq.com", "use": "posting pages (liveness_url), subject to the O10 gate", "methods": ["GET"], "credentials": false}
+  ]
+}
