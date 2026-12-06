@@ -163,3 +163,5 @@ Resolved by review: C1 by R14, C2 by R1, C3 by R6, C4 by R8, C5 by R6, G1 by R10
 
 | # | Date | Commit | Finding that reopened the decision | Old text (quoted) | New text |
 |---|---|---|---|---|---|
+| A1 | 2026-12-06 | 58605e1 | Build A: Claude Code reported, and I verified with grep, that FILTER.md at f526811d defines rules X1-X5, which are implemented in JS3 filter_v3.py; the copied filter.py ("v1" code) has only X1-X2. The file's "Version: v1" line labels a v3 rule set. | "FILTER.md pinned by SHA-256 f526811d..., declared v1" (O6, O19) | Watcher A runs the JS3 code that implements FILTER.md at f526811d (filter_v3.py, copied to src/ with its own SHA-256 recorded in src/COPIED_FROM.md). filter_version is recorded as "FILTER.md f526811d; Version line says v1, rules are X1-X5 (v3)". This also answers C1: the README says v3 because the rules are v3; FILTER.md's Version line is the stale label. |
+| A2 | 2026-12-06 | 58605e1 | Build A: the copied JS2/JS3 loader (postings.py) only accepts body files named *_attempt<N>.body. | "runs/<run_id>/raw/greenhouse_datadog.body" (§1 step 2) | runs/<run_id>/raw/greenhouse_datadog_attempt<N>.body |
