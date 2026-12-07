@@ -17,6 +17,7 @@ commit later (`git show <commit>:src/<file> | shasum -a 256`).
 | `location.py` | `../js3-filter-tool-score/src/location.py` | `ef587a5` | `a02837981ed6528b6e2f0e5e94dc7f9c627d4a2e1144f978a904f36ea1f90fe6` | no (byte-identical) |
 | `postings.py` | `../js3-filter-tool-score/src/postings.py` | `ef587a5` | `538417910d7024ba27db07726d92ca588c308a3a5911c5a92deb16eee1759f32` | no (byte-identical) |
 | `filter_v3.py` | `../js3-filter-tool-score/src/filter_v3.py` | `ef587a5` | `d7749b134616bee6a5eeed84bedd09f08af33e63a250086097023cb4a4ebee3c` | no (byte-identical); copied 2026-12-06 for PLAN amendment A1 (prompts/07_checks.md) |
+| `FILTER.md` | `../js3-filter-tool-score/FILTER.md` | `ef587a5` | `f526811d11e02a86d286c9808bb75b8bf3f38cadbd78dd331ca51c182cfb6000` | no (byte-identical); copied 2026-12-06 for PLAN amendment A3 (prompts/08_watchers_premortem.md); SHA-256 verified equal to the pinned value; Watcher A (step 3) reads only this copy |
 | `__init__.py` | new, empty | none | none | new |
 
 Why these files:

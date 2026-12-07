@@ -2,7 +2,7 @@
 # Tests: same pytest pin as js2-loop-tools-diff and js3-filter-tool-score.
 pytest==9.2.0
 # src/fetch.py (copied from JS2 5312b33) uses requests in its live transport only.
-# Same pins as js2-loop-tools-diff/requirements.txt.
+# Same pins as js2-loop-tools-diff/requirements.txt. Installed into .venv 2026-12-06 (prompts/08).
 requests==2.34.2
 certifi==2026.10.23
 charset-normalizer==3.5.2

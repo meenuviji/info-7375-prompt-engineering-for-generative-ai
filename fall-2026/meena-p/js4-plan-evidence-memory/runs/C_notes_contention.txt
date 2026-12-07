@@ -1,0 +1,17 @@
+run C_notes_6768e0bb: inputs day-1 data/day1/ (seeded_js2_raw); notes file notes/notes.json at version 0 before the run
+trace: runs/C_notes_contention/trace.jsonl (9 events for this run)
+  2026-12-07T00:11:59.749694+00:00  watcher B pid 17929  start                      {"inputs": "day-1 seeded_js2_raw", "postings": 395}
+  2026-12-07T00:11:59.750257+00:00  watcher B pid 17929  read                       {"writer": "watcher_B", "version": 0}
+  2026-12-07T00:11:59.750252+00:00  watcher A pid 17928  start                      {"inputs": "day-1 seeded_js2_raw", "postings": 395}
+  2026-12-07T00:11:59.751055+00:00  watcher A pid 17928  read                       {"writer": "watcher_A", "version": 0}
+  2026-12-07T00:12:00.191092+00:00  watcher B pid 17929  write_accepted             {"writer": "watcher_B", "attempt": 1, "expected": 0, "new_version": 1, "records": 395}
+  2026-12-07T00:12:00.195369+00:00  watcher A pid 17928  write_rejected             {"writer": "watcher_A", "attempt": 1, "expected": 0, "found": 1, "reason_code": null}
+  2026-12-07T00:12:00.195680+00:00  watcher A pid 17928  o23_skip_reread_recompute  {"writer": "watcher_A", "change": "expected version 0 -> re-read latest; records recomputed on top of it"}
+  2026-12-07T00:12:00.199170+00:00  watcher A pid 17928  read                       {"writer": "watcher_A", "version": 1}
+  2026-12-07T00:12:00.538677+00:00  watcher A pid 17928  write_accepted             {"writer": "watcher_A", "attempt": 2, "expected": 1, "new_version": 2, "records": 395}
+both first reads saw version: [0, 0]
+first write accepted: ['B']; first write rejected: ['A']
+watcher A: pid 17928, exit code 0, outcome accepted 2
+watcher B: pid 17929, exit code 0, outcome accepted 1
+notes file version after: 2; records from this run per watcher: {'watcher_B': 395, 'watcher_A': 395}
+RESULT: exactly one first write accepted; the loser followed O23

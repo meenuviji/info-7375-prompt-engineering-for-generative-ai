@@ -1,0 +1,13 @@
+setup: copied memory to runs/C_premortem_workspace/memory; versions/ backed up to runs/C_premortem_workspace/versions_backup (['v1.json'])
+setup: version on disk N = 1; sha256(seen_postings.json) = 514cc8111bb9426841a4a601e920ee62afb2ece6057c385c791d527f6f06218a
+(a) wrote version 2 through the store (expected 1) with marker record 'PREMORTEM_MARKER_eac51444'; sha256(versions/v2.json) = 7c764c88bb1763163e44b01bc0d29ea437d9ba06dc3beddc834fcb762c5a948a; copied to runs/C_premortem_workspace/versions_backup/v2_after_step_a.json
+(b) overwrote seen_postings.json with versions/v1.json (file restore, not through the store); version on disk now 1; sha256 = 514cc8111bb9426841a4a601e920ee62afb2ece6057c385c791d527f6f06218a
+(c) store.write(expected_version=1) -> accepted as version 2
+(d) evidence, read back from the files:
+    seen_postings.json: version 2, writer 'premortem_step_c'
+    (c) accepted: True; entries in stale_write_rejections.jsonl: 0
+    marker 'PREMORTEM_MARKER_eac51444' in seen_postings.json now: False; in the v2 backup from step (a): True
+    versions/v2.json sha256 now a9aa2024c878dccfc400d658e55e7ccfec02b6271a841b3c6f8e58bf0c0a0197; backup 7c764c88bb1763163e44b01bc0d29ea437d9ba06dc3beddc834fcb762c5a948a; overwritten: True
+    marker in versions/v2.json now: False
+    versions/v1.json unchanged against versions_backup/v1.json: True
+PREMORTEM prediction held: the write expecting version 1 after the restore was accepted, the version-2 marker record is missing from seen_postings.json, and versions/v2.json was overwritten (only versions_backup/v2_after_step_a.json still holds the marker).

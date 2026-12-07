@@ -1,0 +1,9 @@
+{"time": "2026-12-07T00:11:59.749694+00:00", "run": "C_notes_6768e0bb", "watcher": "B", "pid": 17929, "event": "start", "inputs": "day-1 seeded_js2_raw", "postings": 395}
+{"time": "2026-12-07T00:11:59.750257+00:00", "run": "C_notes_6768e0bb", "watcher": "B", "pid": 17929, "event": "read", "writer": "watcher_B", "version": 0}
+{"time": "2026-12-07T00:11:59.750252+00:00", "run": "C_notes_6768e0bb", "watcher": "A", "pid": 17928, "event": "start", "inputs": "day-1 seeded_js2_raw", "postings": 395}
+{"time": "2026-12-07T00:11:59.751055+00:00", "run": "C_notes_6768e0bb", "watcher": "A", "pid": 17928, "event": "read", "writer": "watcher_A", "version": 0}
+{"time": "2026-12-07T00:12:00.191092+00:00", "run": "C_notes_6768e0bb", "watcher": "B", "pid": 17929, "event": "write_accepted", "writer": "watcher_B", "attempt": 1, "expected": 0, "new_version": 1, "records": 395}
+{"time": "2026-12-07T00:12:00.195369+00:00", "run": "C_notes_6768e0bb", "watcher": "A", "pid": 17928, "event": "write_rejected", "writer": "watcher_A", "attempt": 1, "expected": 0, "found": 1, "reason_code": null}
+{"time": "2026-12-07T00:12:00.195680+00:00", "run": "C_notes_6768e0bb", "watcher": "A", "pid": 17928, "event": "o23_skip_reread_recompute", "writer": "watcher_A", "change": "expected version 0 -> re-read latest; records recomputed on top of it"}
+{"time": "2026-12-07T00:12:00.199170+00:00", "run": "C_notes_6768e0bb", "watcher": "A", "pid": 17928, "event": "read", "writer": "watcher_A", "version": 1}
+{"time": "2026-12-07T00:12:00.538677+00:00", "run": "C_notes_6768e0bb", "watcher": "A", "pid": 17928, "event": "write_accepted", "writer": "watcher_A", "attempt": 2, "expected": 1, "new_version": 2, "records": 395}
