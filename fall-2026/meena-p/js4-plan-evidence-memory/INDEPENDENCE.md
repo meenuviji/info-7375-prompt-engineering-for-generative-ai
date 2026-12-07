@@ -1,5 +1,7 @@
 # INDEPENDENCE.md: how independent are Watcher A and Watcher B?
 
+Drafted by Claude Code, 2026-12-06 (prompts/08_watchers_premortem.md). Verified by Meena, 2026-12-06: the shared-location claim was confirmed with a column-aware count of runs/B_day1_filter_A.csv and runs/B_day1_rubric_B.csv (X3 in rules_fired for 178 of 395 rows; B1 in constraints_failed for 178 of 395). My own conclusion is at the end.
+
 Short answer: they are two different rule sets run over the same bytes by the same code
 base. They are not independent observers. Where they overlap (location), they agree by
 construction, so that agreement is evidence of nothing beyond the code running consistently.

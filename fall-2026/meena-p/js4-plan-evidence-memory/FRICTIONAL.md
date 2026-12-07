@@ -107,3 +107,12 @@ Commit: 6c93a61. Prompt: prompts/10_writeup.md.
 Wording drafted with Claude (claude.ai); the decisions are mine.
 
 - Honest record note on commit `6c93a61`: When I ran the commit after `prompts/10_writeup.md`, the 9 `DRAFT` lines in `EVIDENCE_MATRIX.md` and the `DRAFT` header in `INDEPENDENCE.md` were still in place before I finished replacing them, so I cleared every `DRAFT` mark in a follow-up update rather than treating the initial write-up commit as final.
+
+## 2026-12-06 Correction before submitting
+
+Commits: b75460b, da5d6bf, da5d6bf (this one).
+
+- My final entry (4f0b195) said I had written the EVIDENCE_MATRIX.md and INDEPENDENCE.md judgments, before I had done it. A read-only rubric check that Claude (claude.ai) wrote, which I ran from outside the repo, flagged it. I then read the nine drafted rows against the cited run files, added the listing-row sentence (da5d6bf), and replaced that sentence in the final entry with who drafted what.
+- In b75460b I removed the DRAFT marks, and that also deleted INDEPENDENCE.md's "Drafted by Claude Code" line. I restored the attribution in this commit.
+- The 178 = 178 claim was written into da5d6bf before it was properly checked: my first check grepped the rubric CSV for "B1" and got 395, because every row names B1 somewhere. A column-aware count then confirmed it: X3 in rules_fired for 178 of 395 rows, and B1 in constraints_failed for 178 of 395.
+- I left the commit messages of 6c93a61 and 4f0b195 as they are rather than rewriting history; this entry is the correction.
