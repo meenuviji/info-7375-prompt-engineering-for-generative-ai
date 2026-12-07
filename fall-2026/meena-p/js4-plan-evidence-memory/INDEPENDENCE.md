@@ -1,9 +1,5 @@
 # INDEPENDENCE.md: how independent are Watcher A and Watcher B?
 
-**DRAFT: Meena to verify.** Drafted by Claude Code, 2026-12-06 (prompts/08_watchers_premortem.md),
-from the code in `src/` and the day-1 outputs `runs/B_day1_filter_A.csv` and
-`runs/B_day1_rubric_B.csv`. None of the judgments below has been approved.
-
 Short answer: they are two different rule sets run over the same bytes by the same code
 base. They are not independent observers. Where they overlap (location), they agree by
 construction, so that agreement is evidence of nothing beyond the code running consistently.
@@ -57,3 +53,5 @@ most also hit X1, X3, X4 or X5). B kept 212, rejected 179, and said cannot_tell 
 
 Not overstated: nothing in this design gives an independent judgment of whether a posting is
 a good match. That is Meena's call.
+
+Verified by Meena Periasamy, 2026-12-06: sharing fetched bytes, `postings.py`, and `location.py` means Watcher A and Watcher B do not give independent verification of the same inputs or location logic.

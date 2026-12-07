@@ -105,3 +105,5 @@ Commit: 6c93a61. Prompt: prompts/10_writeup.md.
 - With more time I would write one test myself before reading the code (the stale-write rejection), fix the rollback weakness and re-run the trigger, and check a second board.
 
 Wording drafted with Claude (claude.ai); the decisions are mine.
+
+- Honest record note on commit `6c93a61`: When I ran the commit after `prompts/10_writeup.md`, the 9 `DRAFT` lines in `EVIDENCE_MATRIX.md` and the `DRAFT` header in `INDEPENDENCE.md` were still in place before I finished replacing them, so I cleared every `DRAFT` mark in a follow-up update rather than treating the initial write-up commit as final.
