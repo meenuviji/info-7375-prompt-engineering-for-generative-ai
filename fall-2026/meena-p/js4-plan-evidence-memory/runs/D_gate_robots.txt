@@ -1,0 +1,2 @@
+# robots.txt from https://careers.datadoghq.com/robots.txt, fetched, 2026-12-07T00:32:21.355374+00:00
+Sitemap: https://careers.datadoghq.com/sitemap.xml
