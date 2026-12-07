@@ -1,0 +1,32 @@
+summary: runs/B_summary_day1.md
+sources: checks=runs/B_day1_checks.jsonl, filter_A=runs/B_day1_filter_A.csv, raw=data/day1/greenhouse_datadog_attempt1.body, rubric_B=runs/B_day1_rubric_B.csv, trace=runs/B_day1_trace.jsonl
+ok       line 21 `postings.total`: claim value 395 == recomputed value 395
+ok       line 22 `watcher_a.rows`: claim value 395 == recomputed value 395
+ok       line 23 `watcher_a.KEPT`: claim value 0 == recomputed value 0
+ok       line 24 `watcher_a.REJECTED`: claim value 395 == recomputed value 395
+ok       line 25 `watcher_a.CANNOT_TELL`: claim value 0 == recomputed value 0
+ok       line 26 `watcher_b.rows`: claim value 395 == recomputed value 395
+ok       line 27 `watcher_b.keep`: claim value 212 == recomputed value 212
+ok       line 28 `watcher_b.reject`: claim value 179 == recomputed value 179
+ok       line 29 `watcher_b.cannot_tell`: claim value 4 == recomputed value 4
+ok       line 30 `kept_by_a_or_b`: claim value 212 == recomputed value 212
+ok       line 31 `checks.rows`: claim value 1060 == recomputed value 1060
+ok       line 32 `checks.location.postings`: claim value 212 == recomputed value 212
+ok       line 33 `checks.location.US`: claim value 212 == recomputed value 212
+ok       line 34 `checks.location.NON_US`: claim value 0 == recomputed value 0
+ok       line 35 `checks.location.AMBIGUOUS`: claim value 0 == recomputed value 0
+ok       line 36 `checks.sponsorship.postings`: claim value 212 == recomputed value 212
+ok       line 37 `checks.sponsorship.no_sponsorship`: claim value 0 == recomputed value 0
+ok       line 38 `checks.sponsorship.sponsorship_available`: claim value 0 == recomputed value 0
+ok       line 39 `checks.sponsorship.not_stated`: claim value 212 == recomputed value 212
+ok       line 40 `checks.sponsorship.Not_checked`: claim value 0 == recomputed value 0
+ok       line 41 `checks.pay.postings`: claim value 212 == recomputed value 212
+ok       line 42 `checks.pay.pay_stated`: claim value 212 == recomputed value 212
+ok       line 43 `checks.pay.not_stated`: claim value 0 == recomputed value 0
+ok       line 44 `checks.pay.Not_checked`: claim value 0 == recomputed value 0
+ok       line 45 `checks.span_check.postings`: claim value 212 == recomputed value 212
+ok       line 46 `checks.span_check.pass`: claim value 424 == recomputed value 424
+ok       line 47 `checks.span_check.fail`: claim value 0 == recomputed value 0
+ok       line 48 `trace.events`: claim value 8 == recomputed value 8
+ok       line 49 `trace.stops`: claim value 0 == recomputed value 0
+RESULT: PASS (29 numbers checked, 0 problems)

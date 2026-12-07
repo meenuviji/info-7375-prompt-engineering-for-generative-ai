@@ -1,0 +1,8 @@
+{"time": "2026-12-06T23:53:01.709883+00:00", "run": "B_day1_1fc63b4d", "event": "start", "raw": "data/day1/greenhouse_datadog_attempt1.body", "raw_sha256": "1d3803ae16c8a672382639a6fd658a6f543680fbf540d9b563b21e179e914d95", "network": "none"}
+{"time": "2026-12-06T23:53:01.710433+00:00", "run": "B_day1_1fc63b4d", "event": "check", "check": "filter_md_sha256", "result": "pass", "sha256": "f526811d11e02a86d286c9808bb75b8bf3f38cadbd78dd331ca51c182cfb6000"}
+{"time": "2026-12-06T23:53:01.710697+00:00", "run": "B_day1_1fc63b4d", "event": "check", "check": "rubric_version", "result": "pass", "version": "v1"}
+{"time": "2026-12-06T23:53:01.855744+00:00", "run": "B_day1_1fc63b4d", "event": "load", "postings": 395, "skipped_no_title": 0, "duplicates_dropped": 0}
+{"time": "2026-12-06T23:53:02.064364+00:00", "run": "B_day1_1fc63b4d", "event": "watcher_a", "rows": 395, "KEPT": 0, "REJECTED": 395, "CANNOT_TELL": 0}
+{"time": "2026-12-06T23:53:02.372889+00:00", "run": "B_day1_1fc63b4d", "event": "watcher_b", "rows": 395, "keep": 212, "reject": 179, "cannot_tell": 4}
+{"time": "2026-12-06T23:53:02.661730+00:00", "run": "B_day1_1fc63b4d", "event": "checks", "postings": 212, "rows": 1060, "counts": {"location.US": 212, "pay.pay_stated": 212, "span_check.pass": 424, "sponsorship.not_stated": 212}}
+{"time": "2026-12-06T23:53:02.661809+00:00", "run": "B_day1_1fc63b4d", "event": "end", "result": "ok"}

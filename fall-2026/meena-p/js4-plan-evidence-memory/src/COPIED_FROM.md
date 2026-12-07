@@ -16,6 +16,7 @@ commit later (`git show <commit>:src/<file> | shasum -a 256`).
 | `config.py` | `../js3-filter-tool-score/src/config.py` | `ef587a5` | `663bed800c5aa87b64a8bc2c189601e981bae0e14a1c21f03abf1946572f1956` | no (byte-identical) |
 | `location.py` | `../js3-filter-tool-score/src/location.py` | `ef587a5` | `a02837981ed6528b6e2f0e5e94dc7f9c627d4a2e1144f978a904f36ea1f90fe6` | no (byte-identical) |
 | `postings.py` | `../js3-filter-tool-score/src/postings.py` | `ef587a5` | `538417910d7024ba27db07726d92ca588c308a3a5911c5a92deb16eee1759f32` | no (byte-identical) |
+| `filter_v3.py` | `../js3-filter-tool-score/src/filter_v3.py` | `ef587a5` | `d7749b134616bee6a5eeed84bedd09f08af33e63a250086097023cb4a4ebee3c` | no (byte-identical); copied 2026-12-06 for PLAN amendment A1 (prompts/07_checks.md) |
 | `__init__.py` | new, empty | none | none | new |
 
 Why these files:
@@ -26,7 +27,10 @@ Why these files:
 - `postings.py` turns a Greenhouse body into the title/location/description fields the
   filter reads (JS3 `run_filter.py` loads postings through it). It imports only `config.py`.
 - `location.py` is the US-location check reused by check 5c (O11).
-- Not copied: JS2 `config.py`, `loop.py`, `state.py`, `validate.py`; JS3 `filter_v3.py`.
+- `filter_v3.py` (added later, amendment A1): the JS3 code that implements FILTER.md at
+  `f526811d` (rules X1-X5). Watcher A runs it. It imports `config.py` and `location.py`.
+  `filter.py` (the older "v1" code, X1-X2 only) stays copied but Watcher A does not use it.
+- Not copied: JS2 `config.py`, `loop.py`, `state.py`, `validate.py`.
   JS2 `config.py` is not needed because `policy.py` takes `PROJECT_ROOT` from JS3's
   `config.py` (same definition: the folder above `src/`), and JS4 limits come only from
   `config/run.json` (see `src/runconfig.py`).
