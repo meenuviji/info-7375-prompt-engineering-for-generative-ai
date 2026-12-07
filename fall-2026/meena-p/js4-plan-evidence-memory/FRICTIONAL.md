@@ -94,3 +94,14 @@ Commits: gate A5 bc4030b, PLAN.md repair ade2b9b, run f2c09c9. Prompt: prompts/0
 - Unresolved: 82 of the 88 gone ids are gone by listing only; their pages were not fetched.
 
 Wording drafted with Claude (claude.ai); the checks and decisions are mine.
+
+## 2026-12-06 Write-up and what is unresolved
+
+Commit: 6c93a61. Prompt: prompts/10_writeup.md.
+
+- I did this assignment in one evening because Canvas showed it due Sunday at 11:59 pm. To keep the order honest under time pressure, I committed the plan, the review and the premortem before any agent code, and built audit_submission.py first so that missing files, edits to the frozen plan, and undated entries would fail loudly. It caught real problems: a commit naming a file that did not exist, an empty file, and remote file names in commit messages.
+- I wrote the EVIDENCE_MATRIX.md and INDEPENDENCE.md judgments myself, replacing Claude Code's drafts. I decided that location, sponsorship and pay are not independent checks on Watcher B.
+- Unresolved: the rollback weakness the premortem predicted is not fixed (a hash chain over versions would detect it); only 6 of 88 gone ids were URL-checked; the disputed state was never seen live; no test was written by me before reading Claude's code.
+- With more time I would write one test myself before reading the code (the stale-write rejection), fix the rollback weakness and re-run the trigger, and check a second board.
+
+Wording drafted with Claude (claude.ai); the decisions are mine.
