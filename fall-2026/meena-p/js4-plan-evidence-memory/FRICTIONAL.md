@@ -81,3 +81,16 @@ Commit: 7d19f27. Prompt: prompts/08_watchers_premortem.md. Premortem written fir
 - The auditor caught two false positives in its own rules (an empty src/__init__.py, and "FILTER.md" in commit messages meaning the JS3 file). I fixed them with a docstring and an audit_allow.txt entry that gives the reason (d76874c).
 
 Wording drafted with Claude (claude.ai); the checks and decisions are mine.
+
+## 2026-12-06 Gate and build D: live day-2 run
+
+Commits: gate A5 bc4030b, PLAN.md repair ade2b9b, run f2c09c9. Prompt: prompts/09_day2_run.md. Run id 20261207T004201Z.
+
+- Gate: Amendment A4 ended up in section 7 twice, with its template placeholders still unfilled (the commit is 9ce0e8f). Claude Code noticed before making any URL request, stopped, and asked me. I recorded the real gate as A5: robots.txt saved to runs/D_gate_robots.txt and checked with urllib.robotparser against a real posting URL, plus my own look at the terms page. The A4 rows stay in section 7, because it is append-only.
+- The script Claude (claude.ai) gave me for A5 truncated PLAN.md to 2 lines: open('w') emptied the file before it was read, and the commit ran anyway because the auditor and the commit were joined with ";". Claude Code found the 2-line PLAN.md and refused to run. I restored the file from git (HEAD~1, 170 lines), re-appended A5, and the auditor's plan_frozen check passed again (ade2b9b).
+- Run: day 2 had 392 jobs, day 1 had 395. The diff gave 85 new, 88 gone and 307 unchanged, and memory v2 holds the 480-id union. All 6 sampled gone ids returned 404, and all 3 controls returned 200. No disputed id occurred, so the disputed state is shown only by the offline fixtures. It used 10 of 10 per-board requests and took 6.2 s of 180. The recount passed, as did summary_recount (47 numbers, 0 problems), and 105 tests passed.
+- By hand: I opened careers.datadoghq.com/detail/6185452/ (sampled gone) and /detail/1497543/ (control) in a browser: [what you saw for each].
+- The request time is 2026-12-07 00:42 UTC, which is Dec 6, 7:42 pm in Boston, so "Dec 6 live fetch" is correct in Eastern time.
+- Unresolved: 82 of the 88 gone ids are gone by listing only; their pages were not fetched.
+
+Wording drafted with Claude (claude.ai); the checks and decisions are mine.
