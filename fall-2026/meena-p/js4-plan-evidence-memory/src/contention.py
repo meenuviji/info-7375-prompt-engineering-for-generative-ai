@@ -50,15 +50,20 @@ def decide(watcher: str, posting) -> str:
     return watcher_b.evaluate(posting).decision
 
 
-def child(watcher, notes_path, rejections_log, trace_path, day1_dir, run_id, barrier, results):
+def child(watcher, notes_path, rejections_log, trace_path, day1_dir, run_id, barrier, results, source=None):
+    """day1_dir: a folder holding the listing body (data/day1/ or runs/<run_id>/raw/).
+    source: the provenance for every note; None means day 1 (seeded_js2_raw, from SOURCE.json)."""
     trace = make_trace(trace_path, run_id, watcher)
     try:
         if watcher == "A":
             watcher_a.require_filter_md()
         else:
             watcher_b.require_rubric()
-        postings, source = day1_inputs(day1_dir)
-        trace("start", inputs="day-1 seeded_js2_raw", postings=len(postings))
+        if source is None:
+            postings, source = day1_inputs(day1_dir)
+        else:
+            postings, _ = load_postings(Path(day1_dir), keep_missing_title=True)
+        trace("start", inputs=f"{source['kind']} {day1_dir}", postings=len(postings))
         store = VersionedStore(notes_path, rejections_log)
 
         def build(_state):
@@ -75,11 +80,12 @@ def child(watcher, notes_path, rejections_log, trace_path, day1_dir, run_id, bar
         results.put((watcher, "error", repr(e)))
 
 
-def run_contention(notes_path, rejections_log, trace_path, day1_dir, run_id) -> dict:
+def run_contention(notes_path, rejections_log, trace_path, day1_dir, run_id, source=None) -> dict:
     ctx = mp.get_context("spawn")
     barrier, results = ctx.Barrier(len(WATCHERS)), ctx.Queue()
     procs = {w: ctx.Process(target=child, args=(w, str(notes_path), str(rejections_log), str(trace_path),
-                                                 str(day1_dir), run_id, barrier, results), name=f"watcher_{w}")
+                                                 str(day1_dir), run_id, barrier, results, source),
+                            name=f"watcher_{w}")
              for w in WATCHERS}
     for p in procs.values():
         p.start()

@@ -268,6 +268,10 @@ KNOWN_RESULTS = {
     "sponsorship": ("no_sponsorship", "sponsorship_available", "not_stated", "Not_checked"),
     "pay": ("pay_stated", "not_stated", "Not_checked"),
     "span_check": ("pass", "fail"),
+    "liveness_listing": ("listed", "unlisted"),
+    "liveness_url": ("open", "closed", "not_checked"),
+    "derived_status": ("live", "gone", "disputed"),
+    "new": ("new", "seen"),
 }
 
 

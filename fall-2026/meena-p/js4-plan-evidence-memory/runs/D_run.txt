@@ -1,0 +1,53 @@
+run 20261207T004201Z: board datadog; gate (A5, passed explicitly): allowed; memory version on disk 1
+limits: 10 requests per board, 20 total, 180 s wall clock, 10 s per request
+step 2: GET https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true attempt 1 -> 200, 4911401 bytes, Date Mon, 07 Dec 2026 00:42:01 GMT, request time 2026-12-07T00:42:01.091826+00:00
+step 2: verified: meta.total 392 == len(jobs) 392; sha256 03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f
+steps 3-4: 392 postings; Watcher A {'REJECTED': 392}; Watcher B {'reject': 175, 'keep': 213, 'cannot_tell': 4}; kept by A or B 213
+step 5a: liveness_listing over 480 ids (v1 | day 2): 392 listed, 88 unlisted
+step 5a: URL sample (O32, R9): 6 of 88 gone ids, 3 of 307 controls (controls allowed: 3); N = 9
+step 5a: gone    6185452: url_status closed, status 404; final 404 https://careers.datadoghq.com/detail/6185452/?gh_jid=6185452; hops 1
+step 5a: gone    6522865: url_status closed, status 404; final 404 https://careers.datadoghq.com/detail/6522865/?gh_jid=6522865; hops 1
+step 5a: gone    6759702: url_status closed, status 404; final 404 https://careers.datadoghq.com/detail/6759702/?gh_jid=6759702; hops 1
+step 5a: gone    6761448: url_status closed, status 404; final 404 https://careers.datadoghq.com/detail/6761448/?gh_jid=6761448; hops 1
+step 5a: gone    7172466: url_status closed, status 404; final 404 https://careers.datadoghq.com/detail/7172466/?gh_jid=7172466; hops 1
+step 5a: gone    7439152: url_status closed, status 404; final 404 https://careers.datadoghq.com/detail/7439152/?gh_jid=7439152; hops 1
+step 5a: control 1497543: url_status open; final 200 https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543; hops 1
+step 5a: control 1694375: url_status open; final 200 https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375; hops 1
+step 5a: control 3851927: url_status open; final 200 https://careers.datadoghq.com/detail/3851927/?gh_jid=3851927; hops 1
+step 5a: derived status: {'live': 392, 'gone': 88}; disputed: none
+steps 5b-5e: location.US=213, new.new=38, new.seen=175, pay.pay_stated=213, span_check.pass=426, sponsorship.not_stated=213
+step 6: memory written by compare-and-swap: version 1 -> 2 (memory/versions/v2.json)
+steps 7A/7B: watcher A pid 19829: first write write_accepted; outcome accepted (notes version 3), exit 0
+steps 7A/7B: watcher B pid 19830: first write write_rejected; outcome accepted (notes version 4), exit 0
+step 8: Nov 10 JS2 capture, seeded into JS4 (v1, ledger 2026-11-10T20:39:24+00:00) vs Dec 6 live fetch (v2, request time 2026-12-07T00:42:01.091826+00:00, Date header Mon, 07 Dec 2026 00:42:01 GMT)
+step 8: new 85, gone 88, unchanged 307, field changes 74 (40 postings)
+fresh-is-not-true: runs/D_fresh_not_true.md (88 gone ids; 0 disputed)
+step 9: independent recount (stdlib only): PASS -> runs/20261207T004201Z/recount.txt
+    ok   day-1 body sha256 == SOURCE.json: claimed 1d3803ae16c8a672382639a6fd658a6f543680fbf540d9b563b21e179e914d95, recomputed 1d3803ae16c8a672382639a6fd658a6f543680fbf540d9b563b21e179e914d95
+    ok   exactly one listing response used: claimed 1, recomputed 1
+    ok   day-2 body sha256 == fetch.jsonl: claimed 03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f, recomputed 03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f
+    ok   day-2 body bytes == fetch.jsonl: claimed 4911401, recomputed 4911401
+         day-1 jobs 395, day-2 jobs 392 (meta.total == len(jobs) on both)
+    ok   diff.new: claimed 85, recomputed 85
+    ok   diff.gone: claimed 88, recomputed 88
+    ok   diff.unchanged: claimed 307, recomputed 307
+    ok   E15 len(new)+len(unchanged) == day-2 count: claimed 392, recomputed 392
+    ok   E15 len(gone)+len(unchanged) == day-1 count: claimed 395, recomputed 395
+    ok   memory v1 ids == day-1 ids: claimed 395, recomputed 395
+    ok   memory v2 ids == day-1 ids | day-2 ids (O24 union): claimed 480, recomputed 480
+    ok   memory v2 listed ids == day-2 ids: claimed 392, recomputed 392
+    ok   memory v2 derived status == rule(listing_status, url_status), mismatches: claimed 0, recomputed 0
+         memory v2 derived status counts: {'gone': 88, 'live': 392}
+    ok   liveness_url rows <= 9 (O32): claimed True, recomputed True
+    ok   url_status of sampled id 6185452 in memory v2 == checks.jsonl: claimed closed, recomputed closed
+    ok   url_status of sampled id 6522865 in memory v2 == checks.jsonl: claimed closed, recomputed closed
+    ok   url_status of sampled id 6759702 in memory v2 == checks.jsonl: claimed closed, recomputed closed
+    ok   url_status of sampled id 6761448 in memory v2 == checks.jsonl: claimed closed, recomputed closed
+    ok   url_status of sampled id 7172466 in memory v2 == checks.jsonl: claimed closed, recomputed closed
+    ok   url_status of sampled id 7439152 in memory v2 == checks.jsonl: claimed closed, recomputed closed
+    ok   url_status of sampled id 1497543 in memory v2 == checks.jsonl: claimed open, recomputed open
+    ok   url_status of sampled id 1694375 in memory v2 == checks.jsonl: claimed open, recomputed open
+    ok   url_status of sampled id 3851927 in memory v2 == checks.jsonl: claimed open, recomputed open
+    RECOUNT: PASS
+step 10: wrote runs/20261207T004201Z/SUMMARY.md
+requests: {'boards-api.greenhouse.io': 1, 'careers.datadoghq.com': 9} = 10 of 10 per board, 20 total; elapsed 6.2 s of 180
