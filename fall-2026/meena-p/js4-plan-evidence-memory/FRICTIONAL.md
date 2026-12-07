@@ -100,7 +100,7 @@ Wording drafted with Claude (claude.ai); the checks and decisions are mine.
 Commit: 6c93a61. Prompt: prompts/10_writeup.md.
 
 - I did this assignment in one evening because Canvas showed it due Sunday at 11:59 pm. To keep the order honest under time pressure, I committed the plan, the review and the premortem before any agent code, and built audit_submission.py first so that missing files, edits to the frozen plan, and undated entries would fail loudly. It caught real problems: a commit naming a file that did not exist, an empty file, and remote file names in commit messages.
-- I wrote the EVIDENCE_MATRIX.md and INDEPENDENCE.md judgments myself, replacing Claude Code's drafts. I decided that location, sponsorship and pay are not independent checks on Watcher B.
+- Claude Code drafted the "why it fails differently" cells in EVIDENCE_MATRIX.md and the analysis in INDEPENDENCE.md. I read each one against the cited run files, accepted eight matrix rows as written, added a sentence to the listing row (the check that fails differently is the URL GET against Datadog's own host), checked INDEPENDENCE.md's 178 = 178 claim against the day-1 CSVs, and added my own conclusion. The judgment that location, sponsorship and pay are not independent checks on Watcher B came from review item R4, which I accepted.
 - Unresolved: the rollback weakness the premortem predicted is not fixed (a hash chain over versions would detect it); only 6 of 88 gone ids were URL-checked; the disputed state was never seen live; no test was written by me before reading Claude's code.
 - With more time I would write one test myself before reading the code (the stale-write rejection), fix the rollback weakness and re-run the trigger, and check a second board.
 

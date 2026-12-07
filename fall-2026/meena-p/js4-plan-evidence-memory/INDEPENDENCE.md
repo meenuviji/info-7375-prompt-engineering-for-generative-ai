@@ -55,3 +55,7 @@ Not overstated: nothing in this design gives an independent judgment of whether 
 a good match. That is Meena's call.
 
 Verified by Meena Periasamy, 2026-12-06: sharing fetched bytes, `postings.py`, and `location.py` means Watcher A and Watcher B do not give independent verification of the same inputs or location logic.
+
+## My conclusion (Meena)
+
+My conclusion: Watcher A and Watcher B are two rule sets over the same bytes, not two opinions. Their agreement on location is guaranteed by the shared location.py, so I do not count it as evidence. The only check in this agent that fails differently from both watchers is the URL GET against Datadog's own careers host, plus the recounts that read the written files instead of the watchers' counters.
