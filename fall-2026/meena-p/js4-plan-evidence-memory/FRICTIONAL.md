@@ -54,3 +54,15 @@ Build commit: 58605e1. Amendment commit: 3cebaa3. Prompt: prompts/06_memory.md.
 - Unresolved: fetch.py does not follow redirects, which R7 needs. That is handled in prompt B.
 
 Wording drafted with Claude (claude.ai); the checks and decisions are mine.
+
+## 2026-12-06 Build B: checks, watchers, planted error
+
+Commit: a3d8e60. Amendment A3: fed51d1. Prompt: prompts/07_checks.md.
+
+- I opened runs/B_planted_error_check.txt myself: summary_recount gave RESULT: FAIL (29 numbers checked, 1 problem) on runs/PLANTED_summary.md, which had exactly one number changed, and RESULT: PASS (29 numbers checked, 0 problems) on the real summary (runs/B_recount_real.txt).
+- Claude Code listed limits of span_check that I am keeping for the sign-off's Not checked list: description spans are checked against the same HTML-to-text extraction the checks use, so an extraction bug would pass; absence records ("0 matches") are not re-checked; postings Watcher B rejected or marked cannot_tell were not span-checked; the recount does not check the Sources lines.
+- It also found that step 3 reads FILTER.md from ../js3 at run time. I recorded that as amendment A3 instead of editing the frozen step.
+- Left as is: checks.jsonl nests "evidence" twice. The data is correct, and re-running would overwrite recorded outputs.
+- PLAN.md still mentions not_verified_live twice. I checked with awk: line 43 in section 1 is the sentence saying it is retired, and line 139 in section 6 is my counterexample paragraph. Both are correct uses, so no amendment was needed.
+
+Wording drafted with Claude (claude.ai); the checks and decisions are mine.
