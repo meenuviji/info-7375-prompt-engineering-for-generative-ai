@@ -1,0 +1,41 @@
+{
+  "label": "seeded_from_js4",
+  "copied_by": "Claude Code, 2026-12-13 (prompts/02_gate.md); no git command was run, so 'working tree == 7364691' was not re-checked here",
+  "source_folder": "../js4-plan-evidence-memory",
+  "source_commit": "7364691",
+  "files": [
+    {
+      "file": "data/js4_day2/greenhouse_datadog_attempt1.body",
+      "source_path": "runs/20261207T004201Z/raw/greenhouse_datadog_attempt1.body",
+      "sha256": "03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f",
+      "source_sha256": "03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f",
+      "change": "none (byte-identical copy)",
+      "fetched_at": "2026-12-07T00:42:01.091826+00:00",
+      "date_header": "Mon, 07 Dec 2026 00:42:01 GMT",
+      "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true",
+      "http_status": 200,
+      "fetch_record_source": "runs/20261207T004201Z/fetch.jsonl line 1",
+      "jobs": 392,
+      "run_id": "20261207T004201Z"
+    },
+    {
+      "file": "data/js4_day2/v2.json",
+      "source_path": "memory/versions/v2.json",
+      "sha256": "c565083d28cc08bf03c71021af4244269d507a201c04eac356d1954af3af8832",
+      "source_sha256": "c565083d28cc08bf03c71021af4244269d507a201c04eac356d1954af3af8832",
+      "change": "none (byte-identical copy)",
+      "fetched_at": "2026-12-07T00:42:01.091826+00:00",
+      "written_at": "2026-12-07T00:42:06.000495+00:00",
+      "note": "memory v2 written by the JS4 day-2 run; its listing facts come from the listing fetched at fetched_at"
+    },
+    {
+      "file": "data/js4_day2/url_checks_liveness_url.jsonl",
+      "source_path": "runs/20261207T004201Z/checks.jsonl",
+      "sha256": "fab07294a8d7aa8ec0a700ba0aaed8f74c9514e9b611d20e29a8b8eb71919e4b",
+      "source_sha256": "434fc85857be33cf68f9619fa7a050442a154d15f9e790be5b8c70a314838bea",
+      "change": "extracted: only the 9 lines whose check is liveness_url, each line byte-identical to the source line (grep '\"check\": \"liveness_url\"')",
+      "fetched_at": "per line: request_time (2026-12-07T00:42:03 to 00:42:05 UTC)",
+      "note": "needed offline as the URL check results; JS4 checked only these 9 ids (6 gone, 3 control)"
+    }
+  ]
+}

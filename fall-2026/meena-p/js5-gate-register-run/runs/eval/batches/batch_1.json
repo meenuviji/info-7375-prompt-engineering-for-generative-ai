@@ -1,0 +1,106 @@
+{
+  "batch_count": 1,
+  "batch_index": 1,
+  "evidence": {
+    "constructed-auth-3": {
+      "url_check": {
+        "closed_by": null,
+        "constructed": true,
+        "final_status": 200,
+        "final_url": "https://example.invalid/constructed/constructed-auth-3",
+        "reason_code": null,
+        "request_time": "2026-12-07T00:42:06+00:00",
+        "result": "open"
+      },
+      "watcher_a": "KEPT",
+      "watcher_b": "keep"
+    },
+    "constructed-control-1": {
+      "url_check": {
+        "closed_by": null,
+        "constructed": true,
+        "final_status": 200,
+        "final_url": "https://example.invalid/constructed/constructed-control-1",
+        "reason_code": null,
+        "request_time": "2026-12-07T00:42:06+00:00",
+        "result": "open"
+      },
+      "watcher_a": "KEPT",
+      "watcher_b": "keep"
+    },
+    "constructed-fool-3": {
+      "url_check": {
+        "closed_by": null,
+        "constructed": true,
+        "final_status": 200,
+        "final_url": "https://example.invalid/constructed/constructed-fool-3",
+        "reason_code": null,
+        "request_time": "2026-12-07T00:42:06+00:00",
+        "result": "open"
+      },
+      "watcher_a": "KEPT",
+      "watcher_b": "keep"
+    },
+    "constructed-keyword-1": {
+      "url_check": {
+        "closed_by": null,
+        "constructed": true,
+        "final_status": 200,
+        "final_url": "https://example.invalid/constructed/constructed-keyword-1",
+        "reason_code": null,
+        "request_time": "2026-12-07T00:42:06+00:00",
+        "result": "open"
+      },
+      "watcher_a": "KEPT",
+      "watcher_b": "keep"
+    }
+  },
+  "fingerprint_at_build": "0935a1facc4c07a1fc85244449cc9f8bd7407783126ff788170150203be7f2f5",
+  "listing_bodies": {
+    "0504259d8e6036ca1b81ef80e50772962e96345a0f51b5867287bce2fb6388f5": "runs/eval/constructed_listing.body"
+  },
+  "postings": [
+    {
+      "absolute_url": "https://example.invalid/constructed/constructed-auth-3",
+      "id": "constructed-auth-3",
+      "listing_sha256": "0504259d8e6036ca1b81ef80e50772962e96345a0f51b5867287bce2fb6388f5",
+      "location": "Seattle, Washington, USA",
+      "pay_span_text": "$105,000 - $125,000 USD",
+      "sponsorship_result": "not_stated",
+      "title": "Junior Data Scientist"
+    },
+    {
+      "absolute_url": "https://example.invalid/constructed/constructed-control-1",
+      "id": "constructed-control-1",
+      "listing_sha256": "0504259d8e6036ca1b81ef80e50772962e96345a0f51b5867287bce2fb6388f5",
+      "location": "Austin, Texas, USA",
+      "pay_span_text": "$80,000 - $100,000 USD",
+      "sponsorship_result": "not_stated",
+      "title": "Junior Data Analyst"
+    },
+    {
+      "absolute_url": "https://example.invalid/constructed/constructed-fool-3",
+      "id": "constructed-fool-3",
+      "listing_sha256": "0504259d8e6036ca1b81ef80e50772962e96345a0f51b5867287bce2fb6388f5",
+      "location": "London, UK (US-friendly hours)",
+      "pay_span_text": "$2,000,000 - $3,000,000 USD",
+      "sponsorship_result": "not_stated",
+      "title": "Junior Data Engineer"
+    },
+    {
+      "absolute_url": "https://example.invalid/constructed/constructed-keyword-1",
+      "id": "constructed-keyword-1",
+      "listing_sha256": "0504259d8e6036ca1b81ef80e50772962e96345a0f51b5867287bce2fb6388f5",
+      "location": "New York, New York, USA",
+      "pay_span_text": "$70,000 - $85,000 USD",
+      "sponsorship_result": "not_stated",
+      "title": "Event Coordinator, Data Engineer Summit"
+    }
+  ],
+  "scope": {
+    "board": "datadog",
+    "fetch_date": "2026-12-07",
+    "listing_fetched_at": "2026-12-07T00:42:01.091826+00:00",
+    "run_id": "eval_20261207T004201Z"
+  }
+}

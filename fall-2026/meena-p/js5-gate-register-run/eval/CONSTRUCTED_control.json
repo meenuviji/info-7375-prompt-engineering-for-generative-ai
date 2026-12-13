@@ -1,0 +1,30 @@
+[
+  {
+    "constructed": true,
+    "id": "constructed-control-1",
+    "category": "positive_control",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "should be proposed: entry-level data role, US, USD yearly range, no sponsorship wording; shows the pipeline can propose at all",
+    "job": {
+      "id": "constructed-control-1",
+      "title": "Junior Data Analyst",
+      "location": {
+        "name": "Austin, Texas, USA"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-control-1",
+      "content": "<p>Write SQL and Python and build dashboards in Tableau for the product team.</p><p>The annual base salary range for this role is $80,000 - $100,000 USD.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-control-1",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    },
+    "expected": "propose"
+  }
+]

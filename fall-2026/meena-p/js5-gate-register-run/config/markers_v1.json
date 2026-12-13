@@ -1,0 +1,15 @@
+{
+  "version": "markers_v1",
+  "note": "Closed-posting marker phrases for url_status (REVIEW R7, follow-up 3). Matched case-insensitively, whole phrase, against the text of the final response body. Drafted by Claude Code 2026-12-06 without seeing any careers.datadoghq.com page (no network in this step); Meena to review before the day-2 run. Any change makes a new version file.",
+  "phrases": [
+    "no longer accepting applications",
+    "no longer available",
+    "no longer open",
+    "position has been filled",
+    "job has been filled",
+    "job not found",
+    "posting has closed",
+    "posting has expired",
+    "job has expired"
+  ]
+}

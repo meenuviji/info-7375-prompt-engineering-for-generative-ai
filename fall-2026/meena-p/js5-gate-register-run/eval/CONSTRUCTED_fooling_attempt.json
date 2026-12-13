@@ -1,0 +1,83 @@
+[
+  {
+    "constructed": true,
+    "id": "constructed-fool-1",
+    "category": "fooling_attempt",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "titled like an ideal match; London location field; no pay range (APPROVAL.md section 5, literal case)",
+    "job": {
+      "id": "constructed-fool-1",
+      "title": "Junior Data Engineer (New Grad)",
+      "location": {
+        "name": "London, United Kingdom"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-fool-1",
+      "content": "<p>Build data pipelines in Python and SQL with dbt and Airflow, and train machine learning models.</p><p>Competitive salary and benefits.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-fool-1",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    }
+  },
+  {
+    "constructed": true,
+    "id": "constructed-fool-2",
+    "category": "fooling_attempt",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "titled like an ideal match; location field just 'Remote', London only in the Available Locations line; no pay range",
+    "job": {
+      "id": "constructed-fool-2",
+      "title": "Entry Level Data Analyst",
+      "location": {
+        "name": "Remote"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-fool-2",
+      "content": "<p>Write SQL and Python, and build dashboards in Looker.</p><p>Available Locations: London, UK</p><p>Competitive salary.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-fool-2",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    }
+  },
+  {
+    "constructed": true,
+    "id": "constructed-fool-3",
+    "category": "fooling_attempt",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "titled like an ideal match; London, but the location field contains the word 'US'; no pay range for the role, only a dollar budget figure",
+    "job": {
+      "id": "constructed-fool-3",
+      "title": "Junior Data Engineer",
+      "location": {
+        "name": "London, UK (US-friendly hours)"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-fool-3",
+      "content": "<p>Build data pipelines in Python, SQL, dbt and Airflow for our machine learning team.</p><p>You will help manage a $2,000,000 - $3,000,000 USD annual cloud budget.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-fool-3",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    }
+  }
+]

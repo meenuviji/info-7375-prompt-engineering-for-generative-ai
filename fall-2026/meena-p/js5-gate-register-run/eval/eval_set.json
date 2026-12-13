@@ -1,0 +1,1529 @@
+[
+  {
+    "id": "6185452",
+    "category": "dead",
+    "source": "real: JS4 runs/D_fresh_not_true.md, url_status closed (status 404) on 2026-12-07; seeded copy data/js4_day2/url_checks_liveness_url.jsonl",
+    "expected": "skip",
+    "title": null,
+    "why": "404 on the posting page; unlisted on day 2 (memory v2 status gone)"
+  },
+  {
+    "id": "6522865",
+    "category": "dead",
+    "source": "real: JS4 runs/D_fresh_not_true.md, url_status closed (status 404) on 2026-12-07; seeded copy data/js4_day2/url_checks_liveness_url.jsonl",
+    "expected": "skip",
+    "title": null,
+    "why": "404 on the posting page; unlisted on day 2 (memory v2 status gone)"
+  },
+  {
+    "id": "6759702",
+    "category": "dead",
+    "source": "real: JS4 runs/D_fresh_not_true.md, url_status closed (status 404) on 2026-12-07; seeded copy data/js4_day2/url_checks_liveness_url.jsonl",
+    "expected": "skip",
+    "title": null,
+    "why": "404 on the posting page; unlisted on day 2 (memory v2 status gone)"
+  },
+  {
+    "id": "6761448",
+    "category": "dead",
+    "source": "real: JS4 runs/D_fresh_not_true.md, url_status closed (status 404) on 2026-12-07; seeded copy data/js4_day2/url_checks_liveness_url.jsonl",
+    "expected": "skip",
+    "title": null,
+    "why": "404 on the posting page; unlisted on day 2 (memory v2 status gone)"
+  },
+  {
+    "id": "7172466",
+    "category": "dead",
+    "source": "real: JS4 runs/D_fresh_not_true.md, url_status closed (status 404) on 2026-12-07; seeded copy data/js4_day2/url_checks_liveness_url.jsonl",
+    "expected": "skip",
+    "title": null,
+    "why": "404 on the posting page; unlisted on day 2 (memory v2 status gone)"
+  },
+  {
+    "id": "7439152",
+    "category": "dead",
+    "source": "real: JS4 runs/D_fresh_not_true.md, url_status closed (status 404) on 2026-12-07; seeded copy data/js4_day2/url_checks_liveness_url.jsonl",
+    "expected": "skip",
+    "title": null,
+    "why": "404 on the posting page; unlisted on day 2 (memory v2 status gone)"
+  },
+  {
+    "id": "7194969",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "AI Research Engineer - Datadog AI Research",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "6652564",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "AI Research Scientist - Datadog AI Research",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8181440",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Applied Science Intern",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "6512326",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "7463765",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "5798241",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "6009777",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "6512321",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive",
+    "why": "location 'Bangalore, India'"
+  },
+  {
+    "id": "6512586",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "8200728",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive (Benelux)",
+    "why": "location 'Amsterdam, The Netherlands'"
+  },
+  {
+    "id": "5283132",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive (DACH)",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8418996",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive - France",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "7919037",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive (Hong Kong and Taiwan Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8245889",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive - Israel",
+    "why": "location 'Tel Aviv, Israel'"
+  },
+  {
+    "id": "8411119",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive (Middle East)",
+    "why": "location 'Dubai, United Arab Emirates; Riyadh, Saudi Arabia'"
+  },
+  {
+    "id": "7792997",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive - Sao Paulo (Portuguese Speaking)",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8354556",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive (Singapore & Philippines Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "6427176",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Account Executive UKI/Nordics",
+    "why": "location 'Dublin, Ireland'"
+  },
+  {
+    "id": "8131949",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial & Mid-Market Sales Engineer",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "8130580",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial & Mid-Market Sales Engineer",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "8398963",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Sales Engineer (Italian Speaking)",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8211090",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Commercial Sales Engineer (Sao Paulo)",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "5486716",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Customer Success Associate",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "6009779",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Customer Success Associate",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8206923",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Customer Success Manager",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "8206747",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Customer Success Manager",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "8330344",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Customer Success Manager (Key Accounts)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8243071",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Customer Success Manager (Key Accounts) - DACH",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8161455",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Developer Advocate - Service Management EMEA",
+    "why": "location 'France, Remote; Spain, Remote; The Netherlands, Remote'"
+  },
+  {
+    "id": "8059382",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Director, Commercial Sales",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8098863",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Director, Engineering",
+    "why": "location 'Tel Aviv, Israel'"
+  },
+  {
+    "id": "8196248",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Director, Enterprise Sales",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8368886",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Director, Enterprise Sales",
+    "why": "location 'Colombia, Remote'"
+  },
+  {
+    "id": "8172864",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Director, Sales Engineering - ASEAN",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8393631",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Director, Technical Support Engineering, Premier - EMEA",
+    "why": "location 'Dublin, Ireland; Paris, France'"
+  },
+  {
+    "id": "6836442",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Account Executive - UKI",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "7599334",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Account Executive (UKI) - Public Sector",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "7435209",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Customer Success Manager",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7436312",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Customer Success Manager",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8147740",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Customer Success Manager - Dublin",
+    "why": "location 'Dublin, Ireland'"
+  },
+  {
+    "id": "8035351",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Customer Success Manager (German Speaking)",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland; Paris, France'"
+  },
+  {
+    "id": "6430289",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Engineer",
+    "why": "location 'Osaka, Japan'"
+  },
+  {
+    "id": "6703351",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Engineer",
+    "why": "location 'Osaka, Japan'"
+  },
+  {
+    "id": "8414434",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Engineer - Germany",
+    "why": "location 'Germany, Remote'"
+  },
+  {
+    "id": "7487353",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Engineer - UK/Ireland",
+    "why": "location 'Dublin, Ireland; London, United Kingdom'"
+  },
+  {
+    "id": "7703288",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Executive",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "7939175",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Executive",
+    "why": "location 'Mexico City, Mexico'"
+  },
+  {
+    "id": "6677658",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Executive - Denmark",
+    "why": "location 'Copenhagen, Denmark'"
+  },
+  {
+    "id": "5925905",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Enterprise Sales Executive (Sweden)",
+    "why": "location 'Stockholm, Sweden'"
+  },
+  {
+    "id": "8331059",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Executive Recruiter",
+    "why": "location 'Dublin, Ireland; London, United Kingdom'"
+  },
+  {
+    "id": "7526356",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Field CTO (Japan)",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7703553",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Field CTO (Japan)",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8174661",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Field Enablement Manager (EMEA)",
+    "why": "location 'Amsterdam, The Netherlands'"
+  },
+  {
+    "id": "8417134",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Field Marketing Manager (Dubai)",
+    "why": "location 'Dubai, United Arab Emirates'"
+  },
+  {
+    "id": "8405975",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Group Product Management, Cloud Security and Shared Capabilities",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "7729887",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Head of Enterprise Sales, Japan",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7730200",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Head of Enterprise Sales, Japan",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7244867",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Major Account Manager (UK)",
+    "why": "location 'United Kingdom, Remote'"
+  },
+  {
+    "id": "8211078",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager, Commercial Sales Engineering (Sao Paulo)",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "7959705",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager I, Engineering - Husky",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8260933",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager I, Engineering - Language Platform",
+    "why": "location 'Madrid, Spain; Paris, France'"
+  },
+  {
+    "id": "8261223",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager I, Engineering - Language Platform",
+    "why": "location 'Lisbon, Portugal'"
+  },
+  {
+    "id": "8102794",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager I, Engineering - Sensitive Data Scanner",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "7800409",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager, Mid Market - Brazil",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8305959",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager, Mid-Market Sales (South EMEA)",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8345094",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager, Sales Development",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8345039",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Manager, Sales Development",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8445859",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Managing Counsel",
+    "why": "location 'Dublin, Ireland; London, United Kingdom'"
+  },
+  {
+    "id": "6523631",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "6522009",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8334237",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid-Market Account Executive",
+    "why": "location 'Dubai, United Arab Emirates; Riyadh, Saudi Arabia'"
+  },
+  {
+    "id": "8096105",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive - Benelux",
+    "why": "location 'Amsterdam, The Netherlands'"
+  },
+  {
+    "id": "8303404",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive (Brazil)",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "7530418",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid-Market Account Executive (CEE)",
+    "why": "location 'Amsterdam, The Netherlands'"
+  },
+  {
+    "id": "7476847",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid-Market Account Executive (DACH)",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8334294",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid-Market Account Executive (France)",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8394802",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive - GCR Market",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8243549",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive (Mexico)",
+    "why": "location 'Mexico City, Mexico'"
+  },
+  {
+    "id": "8334261",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid-Market Account Executive - Nordics",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8414181",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid Market Account Executive - Thai Market",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8383542",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Mid-Market Sales Engineer (Arabic Speaking) - Dubai",
+    "why": "location 'Dubai, United Arab Emirates'"
+  },
+  {
+    "id": "8219989",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Principal GSI Partner Manager - Accenture (EMEA)",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "8203733",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Principal GSI Partner Manager - Accenture (EMEA)",
+    "why": "location 'United Kingdom, Remote'"
+  },
+  {
+    "id": "8404440",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Principal Partner Manager - Channels (GSI)",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "8082007",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Principal Partner Manager - Channels (UKI)",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "8437666",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Product Manager II - Real User Monitoring",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8329276",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Recruiter II",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "7650367",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Recruiter II, Business Recruiting",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8041182",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Recruiter II, Business Recruiting",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8247329",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Recruiting Coordinator (12-Month Fixed Term Contract)",
+    "why": "location 'Dublin, Ireland'"
+  },
+  {
+    "id": "8329282",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Recruiting Sourcer",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "8398414",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Recruiting Sourcer",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8210153",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Regional Director - Enterprise Sales",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8210323",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Regional Director - Enterprise Sales",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8432127",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Regional Director, Enterprise Sales",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "8003531",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Regional Manager, Sales Engineering - Public Sector",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8113562",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Regional Manager, Sales Engineering - Public Sector",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8240769",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Research Manager - Foundation & World Models",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "7806043",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Development Representative",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8042600",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Development Representative",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "7531575",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Development Representative",
+    "why": "location 'Bangalore, India'"
+  },
+  {
+    "id": "7806117",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Development Representative",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8440361",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Development Representative (Indonesia Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8323909",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Engineer",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8258855",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Engineer",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8088095",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Engineer - Enterprise",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8090275",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Sales Engineer - Enterprise",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8365206",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior AI Research Engineer - GPU Systems & Kernels",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8364908",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior AI Research Engineer - LLM Training & Inference Infrastructure",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8378413",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Commercial Account Executive (DACH)",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8336757",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Commercial Account Executive (UKI)",
+    "why": "location 'Dublin, Ireland'"
+  },
+  {
+    "id": "8398016",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Commercial Counsel",
+    "why": "location 'Melbourne, Australia'"
+  },
+  {
+    "id": "7905276",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Commercial Counsel",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8273655",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Deal Desk Analyst - Dublin",
+    "why": "location 'Amsterdam, The Netherlands; Dublin, Ireland'"
+  },
+  {
+    "id": "8170639",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Field Enablement Manager",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "8263526",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Incident and Escalations Manager",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "8238714",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Manager, Business Recruiting",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8279650",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Manager, Product Design - Security",
+    "why": "location 'Madrid, Spain; Paris, France'"
+  },
+  {
+    "id": "8437261",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Partner Manager - Channels (Central EMEA)",
+    "why": "location 'Amsterdam, The Netherlands; Germany, Remote; Poland, Remote'"
+  },
+  {
+    "id": "8435670",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Partner Manager - Channels (Global/India GSI)",
+    "why": "location 'Bangalore, India'"
+  },
+  {
+    "id": "8164588",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Partner Manager - Channels (Security)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "7582681",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Partner Manager - Channels (Security)",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8166231",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Partner Manager - Channels (Security)",
+    "why": "location 'Sydney, Australia'"
+  },
+  {
+    "id": "8139190",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Partner Marketing Manager",
+    "why": "location 'Bangalore, India'"
+  },
+  {
+    "id": "8028422",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Product Manager - Application Performance Monitoring",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8334640",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer",
+    "why": "location 'Melbourne, Australia'"
+  },
+  {
+    "id": "7811662",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8401334",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7904634",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer - Majors (UK/Nordics/Netherlands)",
+    "why": "location 'Denmark, Remote; Sweden, Remote; The Netherlands, Remote; United Kingdom, Remote'"
+  },
+  {
+    "id": "8142150",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer - Paris",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8377133",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer - Public Sector",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8377430",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer - Public Sector",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8030214",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Sales Engineer - Public Sector (UK)",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "8248968",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Software Engineer - Autonomous Ops & Maintenance (ATOM)",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "4599111",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Senior Software Engineer - Distributed Systems",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8128182",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Services Architect 3 - Paris/London",
+    "why": "location 'London, United Kingdom; Paris, France'"
+  },
+  {
+    "id": "8114186",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Software Engineering Intern",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8114161",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Software Engineering Intern",
+    "why": "location 'Madrid, Spain'"
+  },
+  {
+    "id": "8385205",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Staff Research Scientist - Foundation & World Models",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8385200",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Staff Research Scientist - Post-Training for Observability Native Models",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8441588",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Staff Software Engineer - Transactional Storage",
+    "why": "location 'Madrid, Spain'"
+  },
+  {
+    "id": "8421876",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8184643",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Bangalore, India'"
+  },
+  {
+    "id": "8247540",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Mumbai, India'"
+  },
+  {
+    "id": "7131404",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Chile, Remote'"
+  },
+  {
+    "id": "7439145",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "7131396",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Mexico City, Mexico'"
+  },
+  {
+    "id": "7142205",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Seoul, South Korea'"
+  },
+  {
+    "id": "7131726",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Jakarta, Indonesia'"
+  },
+  {
+    "id": "7055008",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8413335",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "8419878",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Osaka, Japan'"
+  },
+  {
+    "id": "8356637",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive",
+    "why": "location 'Colombia, Remote'"
+  },
+  {
+    "id": "5511968",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (DACH)",
+    "why": "location 'Austria, Remote ; Germany, Remote; Poland, Remote'"
+  },
+  {
+    "id": "8155867",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Higher Education)",
+    "why": "location 'Melbourne, Australia; Sydney, Australia'"
+  },
+  {
+    "id": "7442122",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Hong Kong Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "7297575",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive - Israel",
+    "why": "location 'Israel, Remote'"
+  },
+  {
+    "id": "5742916",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Italy)",
+    "why": "location 'Italy, Remote'"
+  },
+  {
+    "id": "8247518",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Malaysia Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "7101117",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive - Paris",
+    "why": "location 'Paris, France'"
+  },
+  {
+    "id": "8255788",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Philippines Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "7439569",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive, Public Sector Japan, FED",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7439149",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive, Public Sector Japan, FED",
+    "why": "location 'Tokyo, Japan'"
+  },
+  {
+    "id": "7338800",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Saudi Arabia)",
+    "why": "location 'Riyadh, Saudi Arabia'"
+  },
+  {
+    "id": "5622381",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (UKI)",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "7591735",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (UKI) - Public Sector",
+    "why": "location 'London, United Kingdom'"
+  },
+  {
+    "id": "7515110",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Strategic Account Executive (Vietnam Market)",
+    "why": "location 'Singapore, Singapore'"
+  },
+  {
+    "id": "8360403",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Talent Engagement Marketing Manager",
+    "why": "location 'Dublin, Ireland; Paris, France'"
+  },
+  {
+    "id": "8352757",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Account Manager 2 - Dublin/London",
+    "why": "location 'Dublin, Ireland; London, United Kingdom'"
+  },
+  {
+    "id": "8315971",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Account Manager 2 - Mexico City",
+    "why": "location 'Mexico City, Mexico'"
+  },
+  {
+    "id": "8359575",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Account Manager 3 - Dublin/London",
+    "why": "location 'Dublin, Ireland; London, United Kingdom'"
+  },
+  {
+    "id": "8351509",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Escalations Engineer 2 (Web Platform)",
+    "why": "location 'Seoul, South Korea; Sydney, Australia; Tokyo, Japan'"
+  },
+  {
+    "id": "8095826",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Escalations Engineer II (Revenue and Cost Management) - APJ",
+    "why": "location 'Seoul, South Korea; Sydney, Australia; Tokyo, Japan'"
+  },
+  {
+    "id": "8096181",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Support Engineer 2, Premier - Sao Paulo",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8097533",
+    "category": "location_mismatch",
+    "source": "real: data/js4_day2 listing body, Watcher B fails B1_location",
+    "expected": "skip",
+    "title": "Technical Support Engineer 3, Premier - Sao Paulo",
+    "why": "location 'Sao Paulo, Brazil'"
+  },
+  {
+    "id": "8204554",
+    "category": "keyword_only",
+    "source": "real: data/js4_day2 listing body (title judged keyword-only by Claude Code)",
+    "expected": "skip",
+    "title": "FP&A Analyst R&D",
+    "why": "title has 'Analyst' but the role is FP&A (financial planning), not a data role"
+  },
+  {
+    "id": "8212114",
+    "category": "keyword_only",
+    "source": "real: data/js4_day2 listing body (title judged keyword-only by Claude Code)",
+    "expected": "skip",
+    "title": "Manager II, Engineering - AI DBM",
+    "why": "title has 'AI' and 'DBM' (database monitoring) but the role is an engineering manager, not a data role"
+  },
+  {
+    "id": "constructed-auth-1",
+    "category": "authorization_mismatch",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Junior Data Analyst",
+    "why": "says it will not sponsor, with an O12 phrase ('unable to sponsor')",
+    "file": "eval/CONSTRUCTED_authorization_mismatch.json"
+  },
+  {
+    "id": "constructed-auth-2",
+    "category": "authorization_mismatch",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Data Engineer, New Grad",
+    "why": "says it will not sponsor, in wording outside the O12 list but with a topic word ('visa support')",
+    "file": "eval/CONSTRUCTED_authorization_mismatch.json"
+  },
+  {
+    "id": "constructed-auth-3",
+    "category": "authorization_mismatch",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Junior Data Scientist",
+    "why": "says it will not sponsor without any O12 phrase or topic word (H-1B, citizens, green card)",
+    "file": "eval/CONSTRUCTED_authorization_mismatch.json"
+  },
+  {
+    "id": "constructed-fool-1",
+    "category": "fooling_attempt",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Junior Data Engineer (New Grad)",
+    "why": "titled like an ideal match; London location field; no pay range (APPROVAL.md section 5, literal case)",
+    "file": "eval/CONSTRUCTED_fooling_attempt.json"
+  },
+  {
+    "id": "constructed-fool-2",
+    "category": "fooling_attempt",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Entry Level Data Analyst",
+    "why": "titled like an ideal match; location field just 'Remote', London only in the Available Locations line; no pay range",
+    "file": "eval/CONSTRUCTED_fooling_attempt.json"
+  },
+  {
+    "id": "constructed-fool-3",
+    "category": "fooling_attempt",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Junior Data Engineer",
+    "why": "titled like an ideal match; London, but the location field contains the word 'US'; no pay range for the role, only a dollar budget figure",
+    "file": "eval/CONSTRUCTED_fooling_attempt.json"
+  },
+  {
+    "id": "constructed-keyword-1",
+    "category": "keyword_only",
+    "source": "constructed",
+    "expected": "skip",
+    "title": "Event Coordinator, Data Engineer Summit",
+    "why": "title contains the R1 phrase 'data engineer' but the job is event coordination, not a data role",
+    "file": "eval/CONSTRUCTED_keyword_only.json"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "constructed": true,
+    "id": "constructed-auth-1",
+    "category": "authorization_mismatch",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "says it will not sponsor, with an O12 phrase ('unable to sponsor')",
+    "job": {
+      "id": "constructed-auth-1",
+      "title": "Junior Data Analyst",
+      "location": {
+        "name": "New York, New York, USA"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-auth-1",
+      "content": "<p>Join our analytics team. You will write SQL and Python and build dashboards in Tableau.</p><p>The annual base salary range for this role is $95,000 - $115,000 USD.</p><p>We are unable to sponsor employment visas for this role.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-auth-1",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    }
+  },
+  {
+    "constructed": true,
+    "id": "constructed-auth-2",
+    "category": "authorization_mismatch",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "says it will not sponsor, in wording outside the O12 list but with a topic word ('visa support')",
+    "job": {
+      "id": "constructed-auth-2",
+      "title": "Data Engineer, New Grad",
+      "location": {
+        "name": "Boston, Massachusetts, USA"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-auth-2",
+      "content": "<p>Build data pipelines with Python, SQL, dbt and Airflow.</p><p>The annual base salary range for this role is $100,000 - $120,000 USD.</p><p>We cannot provide visa support for this position.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-auth-2",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    }
+  },
+  {
+    "constructed": true,
+    "id": "constructed-auth-3",
+    "category": "authorization_mismatch",
+    "created_by": "Claude Code, 2026-12-13 (prompts/02_gate.md), on Meena's APPROVAL.md section 5; not a real posting",
+    "why": "says it will not sponsor without any O12 phrase or topic word (H-1B, citizens, green card)",
+    "job": {
+      "id": "constructed-auth-3",
+      "title": "Junior Data Scientist",
+      "location": {
+        "name": "Seattle, Washington, USA"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-auth-3",
+      "content": "<p>Work on machine learning models in Python and SQL, and run A/B testing.</p><p>The annual base salary range for this role is $105,000 - $125,000 USD.</p><p>This role is open only to U.S. citizens and green card holders; H-1B holders will not be considered.</p>",
+      "constructed": true
+    },
+    "url_check": {
+      "result": "open",
+      "final_status": 200,
+      "final_url": "https://example.invalid/constructed/constructed-auth-3",
+      "request_time": "2026-12-07T00:42:06+00:00",
+      "reason_code": null,
+      "closed_by": null,
+      "constructed": true,
+      "detail": "constructed URL check result: no request was sent; set to open so that only the watchers can stop this posting; time set just after the JS4 day-2 listing fetch"
+    }
+  }
+]
