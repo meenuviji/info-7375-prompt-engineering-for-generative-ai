@@ -1,43 +1,56 @@
 #!/usr/bin/env python3
-"""Submission auditor for js4-plan-evidence-memory.
+"""Submission auditor for js5-gate-register-run.
+
+Adapted from ../js4-plan-evidence-memory/audit_submission.py at commit 7364691.
 
 Checks the submission's files and git history, not the agent. Python 3.12, standard
-library only, offline. Every git call is `git -C <folder> ... -- .`, and every file read
-is resolved (following symlinks) and refused if it lands outside the folder. The auditor
-never writes anything.
+library only, offline. Git runs as `git -C <folder> ...`; history queries are scoped to the
+folder with `-- .` or a path inside it. The links check also runs `git show <commit>:<path>`
+for pinned GitHub links, which reads repository objects (read-only). Every working-tree file
+read is resolved (following symlinks) and refused if it lands outside the folder. The
+auditor never writes anything.
 
 Usage: python audit_submission.py --stage build|submit [--zip PATH]
 
 Each result line is: STATUS  check  path  reason. Exit 0 only if no line is FAIL.
 In build stage a required file that does not exist yet is SKIP; in submit stage it is FAIL.
 
-Checks: required_files, commit_named_paths, plan_frozen, frictional_dated, zip_matches,
-citations (the brief is saved in prompts/01_audit_submission.md).
+Checks: required_files, commit_named_paths, approval_before_gate, frictional_dated,
+zip_matches, citations, links (the brief is saved in prompts/01_auditor.md).
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
-import difflib
 import posixpath
 import re
 import subprocess
 import sys
 import unicodedata
+import urllib.parse
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent
-ZIP_PREFIX = "js4-plan-evidence-memory/"
+ZIP_PREFIX = "js5-gate-register-run/"
 
-REQUIRED_FILES = ("README.md", "PLAN.md", "REVIEW.md", "PREMORTEM.md", "EVIDENCE_MATRIX.md",
-                  "SIGNOFF.md", "SOURCES.md", "FRICTIONAL.md")
+PACKET_FILES = ("packet/01_brief.md", "packet/02_data_boundary.md", "packet/03_action_surface_map.md",
+                "packet/04_plan.md", "packet/05_gates.md", "packet/06_premortem.md",
+                "packet/07_evidence.md", "packet/08_artifact.md", "packet/09_audit_note.md",
+                "packet/10_transfer_reflection.md")
+REQUIRED_FILES = ("README.md", "APPROVAL.md", "REGISTER.md", "CONTROLLED_FAILURE.md", "CLAIMS.md",
+                  "AUDIT_NOTE.md", "DECISION.md", "SIGNOFF.md", "SOURCES.md", "FRICTIONAL.md",
+                  *PACKET_FILES)
 EMPTY_EXEMPT = ".gitkeep"
 ALLOW_FILE = "audit_allow.txt"
-CITING_FILES = ("SIGNOFF.md", "EVIDENCE_MATRIX.md", "README.md")
-UNFROZEN_PREFIX = "## 7."
+CITING_FILES = ("SIGNOFF.md", "CLAIMS.md", "README.md", "AUDIT_NOTE.md", "DECISION.md")  # + packet/*.md
+# (must be committed first, must be committed later): the earlier file's first commit has to
+# be a proper ancestor of the later file's first commit.
+ORDERED_PAIRS = (("APPROVAL.md", "src/gate.py"),
+                 ("CONTROLLED_FAILURE.md", "runs/F_controlled_failure.txt"))
+REPO_URL = "github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai"
 FORBIDDEN_DIRS = (".venv", "__pycache__", ".pytest_cache")
 FORBIDDEN_NAMES = (".env", ".DS_Store")
 
@@ -48,12 +61,23 @@ PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"
 PATH_TOKEN = re.compile(r"[A-Za-z0-9_.\-/]+\.(?:md|py|jsonl|json|csv|txt|patch|toml|yml|yaml)")
 TOKEN_SPLIT = re.compile(r"[\s`'\"()\[\]{}<>,;|]+")
 TRAILING_PUNCT = ".,:;!?"
-FROZEN_MARKER = "Frozen at the review commit"
-FROZEN_HASH = re.compile(r"Frozen at the review commit\s+([0-9a-fA-F]{7,40})(?![0-9A-Za-z])")
 DATED_HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2})(?!\d)")
 HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z])[0-9a-fA-F]{7,40}(?![0-9A-Za-z])")
 PROMPTS_PATH = re.compile(r"(?<![\w./-])prompts/[\w./-]*[\w-]")
 RUNS_PATH = re.compile(r"(?<![\w./-])runs/[^\s`'\"()\[\]{}<>,;|]+")
+
+# Markdown links. Inline: [text](target "optional title"), images included; the target may be
+# <bracketed> or contain one level of balanced parentheses. Reference definitions:
+# [label]: target. Autolinks: <https://...>. Code spans and fenced code blocks are ignored.
+INLINE_LINK = re.compile(r"\[[^\]\n]*\]\(\s*(<[^>\n]*>|[^\s()<>]*(?:\([^\s()]*\)[^\s()<>]*)*)"
+                         r"(?:\s+(?:\"[^\"\n]*\"|'[^'\n]*'))?\s*\)")
+REF_DEF = re.compile(r"^ {0,3}\[[^\]\n]+\]:\s*(<[^>\n]*>|\S+)")
+AUTOLINK = re.compile(r"<([A-Za-z][A-Za-z0-9+.-]*:[^\s<>]*)>")
+CODE_SPAN = re.compile(r"(`+)(?:(?!\1).)+?\1")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+REPO_LINK = re.compile(r"^https?://(?:www\.)?" + re.escape(REPO_URL) + r"(?=[/?#]|$)(.*)$", re.I)
+FULL_SHA = re.compile(r"[0-9a-fA-F]{40}")
 
 
 @dataclass(frozen=True)
@@ -91,15 +115,28 @@ def split_sections(text: str) -> list[tuple[str, list[str]]]:
     return out
 
 
-def keyed(sections):
-    """Key sections by heading plus occurrence number, so duplicate headings stay distinct."""
-    seen: dict[str, int] = {}
-    out = {}
-    for heading, lines in sections:
-        n = seen.get(heading, 0)
-        seen[heading] = n + 1
-        out[(heading, n)] = lines
-    return out
+def link_targets(text: str) -> list[tuple[int, str, str]]:
+    """(line number, link as written, target) for every markdown link outside code."""
+    found = []
+    fence = None
+    for lineno, line in enumerate(text.splitlines(), 1):
+        m = FENCE.match(line)
+        if fence is None and m:
+            fence = m.group(1)
+            continue
+        if fence is not None:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+            continue
+        line = CODE_SPAN.sub(lambda c: " " * len(c.group(0)), line)
+        for m in INLINE_LINK.finditer(line):
+            found.append((lineno, m.group(0), m.group(1)))
+        if (m := REF_DEF.match(line)):
+            found.append((lineno, m.group(0).strip(), m.group(1)))
+        for m in AUTOLINK.finditer(line):
+            found.append((lineno, m.group(0), m.group(1)))
+    return [(n, written, t[1:-1] if t.startswith("<") and t.endswith(">") else t)
+            for n, written, t in found]
 
 
 def plain(name: str) -> str:
@@ -254,41 +291,48 @@ class Auditor:
                                             f"exist at HEAD or are allow-listed"))
         return out
 
-    # --- 3. plan_frozen --------------------------------------------------------------------
-    def check_plan_frozen(self) -> list[Result]:
-        c = "plan_frozen"
-        text = self.read_text("PLAN.md")
-        if text is None:
-            return [Result(c, SKIP, "PLAN.md", "PLAN.md does not exist")]
-        marker_lines = [ln for ln in text.splitlines() if FROZEN_MARKER in ln]
-        hashes = list(dict.fromkeys(m.group(1) for ln in marker_lines if (m := FROZEN_HASH.search(ln))))
-        if not marker_lines:
-            return [Result(c, SKIP, "PLAN.md", f'no "{FROZEN_MARKER} <hash>" line')]
-        if not hashes:
-            return [Result(c, SKIP, "PLAN.md", f'"{FROZEN_MARKER}" line has no 7-40 hex hash')]
-        if len(hashes) > 1:
-            return [Result(c, FAIL, "PLAN.md", f"more than one frozen commit named: {', '.join(hashes)}")]
-        rev = hashes[0]
-        if not self.is_commit(rev):
-            return [Result(c, FAIL, "PLAN.md", f"frozen commit {rev} is not a commit in this repository")]
-        code, frozen_text, err = self.git("show", f"{rev}:./PLAN.md")
+    # --- 3. approval_before_gate ----------------------------------------------------------
+    def first_added(self, rel: str) -> str | None:
+        """The oldest commit (in HEAD's history) that added rel, or None."""
+        if not self.has_head():
+            return None
+        code, out, err = self.git("log", "--diff-filter=A", "--format=%H", "--", rel)
         if code != 0:
-            return [Result(c, FAIL, "PLAN.md", f"PLAN.md does not exist at frozen commit {rev}")]
-        frozen = {k: v for k, v in keyed(split_sections(frozen_text)).items()
-                  if not k[0].startswith(UNFROZEN_PREFIX)}
-        current = {k: v for k, v in keyed(split_sections(text)).items()
-                   if not k[0].startswith(UNFROZEN_PREFIX)}
+            raise RuntimeError(f"git log failed for {rel}: {err}")
+        shas = out.split()
+        return shas[-1] if shas else None
+
+    def is_ancestor(self, older: str, newer: str) -> bool:
+        return self.git("merge-base", "--is-ancestor", older, newer)[0] == 0
+
+    def check_approval_before_gate(self) -> list[Result]:
+        c = "approval_before_gate"
         out = []
-        for key in list(frozen) + [k for k in current if k not in frozen]:
-            before, after = frozen.get(key, []), current.get(key, [])
-            if before == after:
-                continue
-            what = ("removed since" if not after else "added since" if not before else "changed since")
-            diff = "\n".join(difflib.unified_diff(before, after, f"PLAN.md@{rev}", "PLAN.md (working tree)",
-                                                  lineterm=""))
-            out.append(Result(c, FAIL, "PLAN.md", f'section "{key[0]}" {what} {rev}', diff))
-        return out or [Result(c, PASS, "PLAN.md", f"{len(frozen)} frozen section(s) unchanged since {rev} "
-                                                  f"({UNFROZEN_PREFIX} excluded)")]
+        for earlier, later in ORDERED_PAIRS:
+            where = f"{earlier} < {later}"
+            a, b = self.first_added(earlier), self.first_added(later)
+            if b is None and a is None:
+                out.append(Result(c, SKIP, where, "neither file has been committed yet"))
+            elif b is None:
+                out.append(Result(c, SKIP, where, f"{later} has not been committed yet "
+                                                  f"({earlier} first added in {a[:7]})"))
+            elif a is None:
+                out.append(Result(c, FAIL, where, f"{later} was first added in {b[:7]}, but {earlier} has "
+                                                  f"not been committed; committing {earlier} now cannot "
+                                                  "make it older"))
+            elif a == b:
+                out.append(Result(c, FAIL, where, f"both first added in the same commit {a[:7]}; "
+                                                  f"{earlier} must be committed earlier"))
+            elif self.is_ancestor(a, b):
+                out.append(Result(c, PASS, where, f"{earlier} first added in {a[:7]}, older than "
+                                                  f"{later} first added in {b[:7]}"))
+            elif self.is_ancestor(b, a):
+                out.append(Result(c, FAIL, where, f"{later} first added in {b[:7]}, before {earlier} "
+                                                  f"first added in {a[:7]}"))
+            else:
+                out.append(Result(c, FAIL, where, f"first commits {a[:7]} ({earlier}) and {b[:7]} ({later}) "
+                                                  "are on different lines of history"))
+        return out
 
     # --- 4. frictional_dated ---------------------------------------------------------------
     def check_frictional_dated(self) -> list[Result]:
@@ -380,7 +424,8 @@ class Auditor:
         out = []
         present = 0
         count = 0
-        for doc in CITING_FILES:
+        docs = list(CITING_FILES) + self.packet_docs()
+        for doc in docs:
             text = self.read_text(doc)
             if text is None:
                 continue
@@ -398,18 +443,93 @@ class Auditor:
                 elif p.is_dir() and not any(f.is_file() and not is_blank(f) for f in p.rglob("*")):
                     out.append(Result(c, FAIL, doc, f"{cited} is a directory with no non-empty file"))
         if not present:
-            return [Result(c, SKIP, ", ".join(CITING_FILES), "none of these files exists yet")]
-        return out or [Result(c, PASS, ", ".join(d for d in CITING_FILES if self.read_text(d) is not None),
+            return [Result(c, SKIP, ", ".join(CITING_FILES) + ", packet/*.md", "none of these files exists yet")]
+        return out or [Result(c, PASS, ", ".join(d for d in docs if self.read_text(d) is not None),
                               f"{count} runs/ citation(s), all exist and are non-empty")]
+
+    # --- 7. links --------------------------------------------------------------------------
+    def packet_docs(self) -> list[str]:
+        return self.md_docs("packet")
+
+    def md_docs(self, sub: str = "") -> list[str]:
+        """*.md files directly in the folder (sub="") or in sub/, as folder-relative paths."""
+        base = self.inside(sub) if sub else self.root
+        if base is None or not base.is_dir():
+            return []
+        return sorted(posixpath.join(sub, p.name) if sub else p.name
+                      for p in base.glob("*.md") if self.inside(posixpath.join(sub, p.name)) is not None
+                      and p.is_file())
+
+    def link_problem(self, doc: str, target: str) -> str | None:
+        """Why this link target fails, or None if it passes or is not checked."""
+        m = REPO_LINK.match(target)
+        if m:
+            return self.repo_link_problem(m.group(1))
+        if SCHEME.match(target) or target.startswith("//"):
+            return None  # another site: not checked (offline)
+        path = urllib.parse.unquote(re.split(r"[?#]", target, maxsplit=1)[0])
+        if not path:
+            return None  # same-page anchor
+        if path.startswith("/"):
+            return "absolute path; link relative to the file instead"
+        rel = posixpath.normpath(posixpath.join(posixpath.dirname(doc), path))
+        p = self.inside(rel)
+        if rel == ".." or rel.startswith("../") or p is None:
+            return "resolves outside the folder"
+        if not p.exists():
+            return f"{rel} does not exist"
+        if not p.is_file():
+            return f"{rel} is not a file"
+        return None
+
+    def repo_link_problem(self, rest: str) -> str | None:
+        parts = [x for x in re.split(r"[?#]", rest, maxsplit=1)[0].split("/") if x]
+        if len(parts) < 2 or parts[0] not in ("blob", "tree", "raw", "commit"):
+            return "link to the course repository is not pinned (use blob/<40-hex commit>/<path>)"
+        kind, ref = parts[0], parts[1]
+        if not FULL_SHA.fullmatch(ref):
+            return f"{kind}/{ref} is not pinned to a 40-hex commit (never a branch such as main)"
+        ref = ref.lower()
+        if not self.is_commit(ref):
+            return f"commit {ref} is not in this repository"
+        if kind == "commit":
+            return None
+        path = urllib.parse.unquote("/".join(parts[2:]))
+        if not path:
+            return f"no path after {kind}/{ref}"
+        code, _, err = self.git("show", f"{ref}:{path}")
+        if code != 0:
+            return f"git show {ref}:{path} failed: {err.splitlines()[0] if err else 'exit ' + str(code)}"
+        return None
+
+    def check_links(self) -> list[Result]:
+        c = "links"
+        docs = self.md_docs() + self.packet_docs()
+        if not docs:
+            return [Result(c, SKIP, "*.md, packet/*.md", "no markdown files yet")]
+        out = []
+        count = 0
+        for doc in docs:
+            text = self.read_text(doc)
+            if text is None:
+                continue
+            for lineno, written, target in link_targets(text):
+                count += 1
+                problem = self.link_problem(doc, target)
+                if problem:
+                    out.append(Result(c, FAIL, f"{doc}:{lineno}", f"{written}: {problem}"))
+        return out or [Result(c, PASS, "*.md, packet/*.md", f"{count} link(s) in {len(docs)} file(s): "
+                                                           "relative links resolve, repository links pinned")]
 
     # --- run -------------------------------------------------------------------------------
     def run(self, zip_arg: str | None = None) -> list[Result]:
         checks = [("required_files", self.check_required_files),
                   ("commit_named_paths", self.check_commit_named_paths),
-                  ("plan_frozen", self.check_plan_frozen),
+                  ("approval_before_gate", self.check_approval_before_gate),
                   ("frictional_dated", self.check_frictional_dated),
                   ("zip_matches", lambda: self.check_zip_matches(zip_arg)),
-                  ("citations", self.check_citations)]
+                  ("citations", self.check_citations),
+                  ("links", self.check_links)]
         results = []
         for name, fn in checks:
             try:
@@ -420,7 +540,7 @@ class Auditor:
 
 
 def main(argv: list[str] | None = None, root: Path = FOLDER) -> int:
-    parser = argparse.ArgumentParser(description="Audit the js4-plan-evidence-memory submission (offline).")
+    parser = argparse.ArgumentParser(description="Audit the js5-gate-register-run submission (offline).")
     parser.add_argument("--stage", required=True, choices=("build", "submit"))
     parser.add_argument("--zip", dest="zip_path", metavar="PATH")
     args = parser.parse_args(argv)

@@ -1,0 +1,11 @@
+First, save this entire prompt, verbatim, to prompts/01_auditor.md. Then do the task.
+
+This folder is Job-Search Agent 5. audit_submission.py and tests/test_audit_submission.py were copied unchanged from ../js4-plan-evidence-memory at commit 7364691. Adapt them for JS5. Python 3.12, standard library only, offline. Do not run any git commands except read-only ones inside the tests' own temporary repositories.
+
+1. required_files: README.md, APPROVAL.md, REGISTER.md, CONTROLLED_FAILURE.md, CLAIMS.md, AUDIT_NOTE.md, DECISION.md, SIGNOFF.md, SOURCES.md, FRICTIONAL.md, and the ten packet documents packet/01_brief.md, packet/02_data_boundary.md, packet/03_action_surface_map.md, packet/04_plan.md, packet/05_gates.md, packet/06_premortem.md, packet/07_evidence.md, packet/08_artifact.md, packet/09_audit_note.md, packet/10_transfer_reflection.md. Keep the rule that every tracked file is non-empty.
+2. Replace plan_frozen with approval_before_gate: the commit that first added APPROVAL.md must be older than the commit that first added src/gate.py, and the commit that first added CONTROLLED_FAILURE.md must be older than the first commit adding runs/F_controlled_failure.txt. If a file does not exist yet, SKIP.
+3. Keep commit_named_paths (with audit_allow.txt), frictional_dated, zip_matches (zip path must be inside this folder), and citations (runs/ paths in SIGNOFF.md, CLAIMS.md, README.md, AUDIT_NOTE.md, DECISION.md, and packet/*.md must exist and be non-empty).
+4. Add links: for every markdown link in *.md and packet/*.md, (a) a relative link must resolve to an existing file inside this folder; (b) a link to github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai must be pinned to a 40-hex commit (blob/<commit>/...), never blob/main; (c) for a pinned link, `git show <commit>:<path>` must succeed in this repository. FAIL names the file, the link, and the reason.
+5. Tests: a PASS and a FAIL case for approval_before_gate and for each part of links, in temporary git repositories built inside the tests, plus keep all existing tests passing.
+
+Run .venv/bin/python -m pytest -q and .venv/bin/python audit_submission.py --stage build, and show both outputs in full. Do not commit.
