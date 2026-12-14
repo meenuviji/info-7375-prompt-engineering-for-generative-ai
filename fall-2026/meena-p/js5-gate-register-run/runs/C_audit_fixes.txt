@@ -1,0 +1,29 @@
+SKIP  required_files  README.md  does not exist yet (build stage)
+PASS  required_files  APPROVAL.md  exists and is not empty
+SKIP  required_files  REGISTER.md  does not exist yet (build stage)
+PASS  required_files  CONTROLLED_FAILURE.md  exists and is not empty
+SKIP  required_files  CLAIMS.md  does not exist yet (build stage)
+SKIP  required_files  AUDIT_NOTE.md  does not exist yet (build stage)
+SKIP  required_files  DECISION.md  does not exist yet (build stage)
+SKIP  required_files  SIGNOFF.md  does not exist yet (build stage)
+SKIP  required_files  SOURCES.md  does not exist yet (build stage)
+SKIP  required_files  FRICTIONAL.md  does not exist yet (build stage)
+SKIP  required_files  packet/01_brief.md  does not exist yet (build stage)
+SKIP  required_files  packet/02_data_boundary.md  does not exist yet (build stage)
+SKIP  required_files  packet/03_action_surface_map.md  does not exist yet (build stage)
+SKIP  required_files  packet/04_plan.md  does not exist yet (build stage)
+SKIP  required_files  packet/05_gates.md  does not exist yet (build stage)
+SKIP  required_files  packet/06_premortem.md  does not exist yet (build stage)
+SKIP  required_files  packet/07_evidence.md  does not exist yet (build stage)
+SKIP  required_files  packet/08_artifact.md  does not exist yet (build stage)
+SKIP  required_files  packet/09_audit_note.md  does not exist yet (build stage)
+SKIP  required_files  packet/10_transfer_reflection.md  does not exist yet (build stage)
+PASS  required_files  .  all 51 tracked files are non-empty (.gitkeep exempt)
+PASS  commit_named_paths  .  7 path(s) named in 5 commit(s) exist at HEAD or are allow-listed
+PASS  approval_before_gate  APPROVAL.md < src/gate.py  APPROVAL.md first added in 745be8d, older than src/gate.py first added in cba7243
+SKIP  approval_before_gate  CONTROLLED_FAILURE.md < runs/F_controlled_failure.txt  runs/F_controlled_failure.txt has not been committed yet (CONTROLLED_FAILURE.md first added in a143635)
+SKIP  frictional_dated  FRICTIONAL.md  FRICTIONAL.md does not exist
+SKIP  zip_matches  -  no --zip given
+SKIP  citations  SIGNOFF.md, CLAIMS.md, README.md, AUDIT_NOTE.md, DECISION.md, packet/*.md  none of these files exists yet
+PASS  links  *.md, packet/*.md  0 link(s) in 3 file(s): relative links resolve, repository links pinned
+summary: 6 PASS, 0 FAIL, 22 SKIP (stage build)

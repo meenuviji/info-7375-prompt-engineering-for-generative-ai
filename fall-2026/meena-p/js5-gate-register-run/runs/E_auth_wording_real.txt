@@ -1,0 +1,16 @@
+# E_auth_wording_real: work-authorization wording in REAL postings outside the EEO sentence
+input: data/js4_day2/greenhouse_datadog_attempt1.body (SEEDED from JS4, fetched 2026-12-07), 392 postings
+pattern (case-insensitive): u\.?s\.?\s+citizens?\b(?!hip)|green\s+card|permanent\s+residen|\bh-?1b\b|security\s+clearance|\bclearances?\b|must\s+be\s+(?:legally\s+)?authori[sz]ed
+EEO sentence = the sentence containing 'national origin', or 'race' with 'religion'/'color'; matches inside it are not counted
+
+postings with any 'citizen' text at all (any sentence): 392 / 392
+postings whose only pattern matches are inside the EEO sentence: 0
+HITS (postings with a match outside the EEO sentence): 1
+
+8328266 | Immigration and Mobility Program Lead | sponsorship_check: Not checked
+  match 'H-1B': "enewals, and filings.\nCoordinate U.S. immigration programs, including H-1B cap submissions, F-1, TN, E-3, O-1, J-1, permanent residence, and rel"
+  match 'permanent residen': "ion programs, including H-1B cap submissions, F-1, TN, E-3, O-1, J-1, permanent residence, and related processes, while supporting I-9 reverification and imm"
+  match 'H-1B': "g knowledge of U.S. employment-based immigration processes, including H-1B, F-1, TN, E-3, O-1, J-1, and permanent residence.\nYou understand the "
+  match 'permanent residen': "ed immigration processes, including H-1B, F-1, TN, E-3, O-1, J-1, and permanent residence.\nYou understand the operational, tax, payroll, and compliance consi"
+
+hits whose sponsorship_check result is not_stated: 0 of 1 (real instances of the constructed-auth-3 gap: authorization wording that Watcher B's B2 passes)

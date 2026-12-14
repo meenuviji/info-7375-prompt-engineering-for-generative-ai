@@ -1,6 +1,6 @@
 {
   "board": "datadog",
-  "max_requests_per_board": 10,
+  "max_requests_per_board": 15,
   "max_total_requests": 20,
   "max_wall_clock_seconds": 180,
   "request_timeout_seconds": 10,

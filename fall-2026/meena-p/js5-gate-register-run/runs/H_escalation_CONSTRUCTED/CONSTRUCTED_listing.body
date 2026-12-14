@@ -1,0 +1,18 @@
+{
+  "CONSTRUCTED": "one-item listing for prompts/03_fixes.md item 5; not fetched from any board",
+  "jobs": [
+    {
+      "id": "constructed-clearance-1",
+      "title": "Junior Data Analyst",
+      "location": {
+        "name": "Austin, Texas, USA"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-clearance-1",
+      "content": "&lt;p&gt;Write SQL and Python and build dashboards in Tableau for our public-sector team.&lt;/p&gt;&lt;p&gt;The annual base salary range for this role is $85,000 - $105,000 USD.&lt;/p&gt;&lt;p&gt;Applicants must hold an active U.S. security clearance or be able to obtain one.&lt;/p&gt;",
+      "constructed": true
+    }
+  ],
+  "meta": {
+    "total": 1
+  }
+}

@@ -1,0 +1,23 @@
+# H_escalation_CONSTRUCTED: CONSTRUCTED input, not a real posting (prompts/03_fixes.md item 5)
+gate time (UTC): 2026-12-14T00:15:31.527312+00:00; CONSTRUCTED listing fetched_at 2026-12-14T00:14:31.527312+00:00 (1 minute before); CONSTRUCTED URL check: open, 30 s before, no request sent
+listing: runs/H_escalation_CONSTRUCTED/CONSTRUCTED_listing.body sha256 bb5dd8236d6e9cea4b82f19df9c8e39a0547e7bdf2583cba82de1d9f24b1c41f; batch: runs/H_escalation_CONSTRUCTED/batch_1.json
+posting: constructed-clearance-1 | Junior Data Analyst | Austin, Texas, USA
+Watcher A: KEPT (R4;R5;T1;T2;T5); Watcher B: keep; proposed: True (the watchers do not look for clearances)
+fingerprint: 2b62423711cc8e8ecafba798a5c30525de23924a5370058145b5c1e88cfd4dd6
+
+VERDICT: ESCALATED SECURITY_CLEARANCE
+quoted text (gate evidence): [{"id": "constructed-clearance-1", "quote": " $105,000 USD.\nApplicants must hold an active U.S. security clearance or be able to obtain one."}]
+evidence: {"batch_index": 1, "detail": "a person must read these in context, outside this batch", "fingerprint": "2b62423711cc8e8ecafba798a5c30525de23924a5370058145b5c1e88cfd4dd6", "now": "2026-12-14T00:15:31.527312+00:00", "postings": 1, "scope": {"board": "datadog", "fetch_date": "2026-12-14", "listing_fetched_at": "2026-12-14T00:14:31.527312+00:00", "run_id": "CONSTRUCTED_escalation"}, "security_clearance": [{"id": "constructed-clearance-1", "quote": " $105,000 USD.\nApplicants must hold an active U.S. security clearance or be able to obtain one."}], "sponsorship_wording": []}
+
+## The SPONSORSHIP_WORDING branch in the real pipeline
+It cannot be reached by a proposal from src/proposal.py: a posting whose sponsorship wording is outside
+the O12 list gets sponsorship_check result 'Not checked'; Watcher B maps that to not_checked and then
+decides cannot_tell; the proposal keeps only Watcher B 'keep'. So such a posting never reaches a batch.
+  src/checks.py:153: return {"result": "Not checked", "reason": "sponsorship wording outside the O12 list",
+  src/watcher_b.py:62: "Not checked": "not_checked"}[sponsorship["result"]]
+  src/watcher_b.py:84: res.decision = "cannot_tell"
+  src/proposal.py:119: if b.decision != "keep":
+Observed in the evaluation (runs/E_eval.txt, row constructed-auth-2):
+  | 185 | constructed-auth-2 | authorization_mismatch | constructed | skip | skip | PASS | watcher_b cannot_tell (B2_no_sponsorship_phrase not checked) |
+The branch is reachable only for a batch that bypasses the watchers, such as the SEEDED trigger of
+scripts/controlled_failure.py, which therefore passes over ids whose text would escalate.

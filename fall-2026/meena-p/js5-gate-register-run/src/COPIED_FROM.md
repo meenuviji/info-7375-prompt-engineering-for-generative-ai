@@ -29,7 +29,7 @@ at run time.
 | `src/watcher_b.py` | `src/watcher_b.py` | `7364691` | `b69e714f283c7e329fadb79e050bc9d0bd5e9d4b12e7869afe4ab9917b657747` | no |
 | `src/runconfig.py` | `src/runconfig.py` | `7364691` | `9675ecf19fb0557ae5497fc2de42511a98484ea9998f84503397687e99d79974` | no |
 | `rubric_B.md` | `rubric_B.md` | `7364691` | `0c774421d94aff0f3717e14738bddc5d54ba285609f753546c21fbbb995e23eb` | no (Watcher B reads it from the folder root) |
-| `config/run.json` | `config/run.json` | `7364691` | `2e77f3dac3e370ed643b0a08c9e021d4c4c66875a88b9e41e88f80ee372f5cd5` | no |
+| `config/run.json` | `config/run.json` | `7364691` | `2e77f3dac3e370ed643b0a08c9e021d4c4c66875a88b9e41e88f80ee372f5cd5` (as copied) | yes, 2026-12-13: `max_requests_per_board` 10 -> 15 (see below) |
 | `config/markers_v1.json` | `config/markers_v1.json` | `7364691` | `50971c2b4e42079bc03597fa61340e2b0f49e6fa0ee0f84f41edf0eabf66785d` | no |
 
 Why these files (the dependency closure of what the prompt named):
@@ -46,3 +46,18 @@ unchanged so the copies stay byte-identical.
 New in JS5 (not copied): `src/proposal.py`, `src/fingerprint.py`, `src/gate.py`.
 
 Data seeded from JS4 for offline work: see `data/js4_day2/SOURCE.json` (label `seeded_from_js4`).
+
+## 2026-12-13: `config/run.json` changed (prompts/03_fixes.md item 4)
+
+`config/run.json` is no longer byte-identical to JS4 `7364691`. One value changed:
+`max_requests_per_board` 10 -> 15. Every other key is unchanged (`max_total_requests` stays 20,
+which is at least 15; the allow-list is unchanged, so `src/policy.py` still starts).
+
+Arithmetic, the most one JS5 night can send to the one board:
+- 1 listing GET (boards-api.greenhouse.io);
+- up to 10 URL checks for one batch (APPROVAL.md section 6: the attention budget is 10 postings);
+- up to 4 URL checks for the controlled-failure trigger (`scripts/controlled_failure.py`: at most
+  2 gone ids + 2 controls, capped at `MAX_IDS = 4` requests, redirect hops included);
+- 1 + 10 + 4 = 15.
+
+sha256 of `config/run.json` after the change: `fb2c04221386fac0de68f6c7ba4af6c3231d1bec49fb24925f3048a2d05163e3`.

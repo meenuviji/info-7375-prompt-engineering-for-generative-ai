@@ -3,9 +3,11 @@ gate about every batch at the current time. Offline. Tee to runs/A_stale_proposa
 
 APPROVAL.md predicts DEFERRED (the data are more than 24 hours old).
 URL checks: only the 9 real JS4 day-2 checks exist; no request is sent in this step.
-Batch files go to runs/proposals/<run_id>/.
+Batch files go to runs/proposals/<run_id>/ unless --batch-dir names another (new) folder;
+an existing batch file is never overwritten (prompts/03_fixes.md).
 """
 
+import argparse
 import json
 import sys
 from collections import Counter
@@ -18,14 +20,14 @@ sys.path.insert(0, str(ROOT))
 from src import evaldata, gate, proposal  # noqa: E402
 
 
-def main(root: Path = ROOT, now: datetime | None = None, out=print) -> int:
+def main(root: Path = ROOT, now: datetime | None = None, out=print, batch_dir: str | None = None) -> int:
     root = Path(root)
     now = now or datetime.now(timezone.utc)
     fetched_at = evaldata.day2_fetched_at(root)
     url_checks = proposal.load_url_checks(root / evaldata.DAY2_URL_CHECKS)
     p = proposal.build_proposal((root / evaldata.DAY2_BODY).read_bytes(), url_checks, run_id=evaldata.DAY2_RUN_ID,
                                 listing_fetched_at=fetched_at, listing_body_path=str(evaldata.DAY2_BODY))
-    paths = proposal.write_batches(p, root / "runs" / "proposals" / evaldata.DAY2_RUN_ID)
+    paths = proposal.write_batches(p, root / (batch_dir or Path("runs") / "proposals" / evaldata.DAY2_RUN_ID))
     c = p["candidates"]
     out("# A_stale_proposal_gate: gate on a proposal from the JS4 day-2 data as it is (offline)")
     out(f"now (UTC, system clock): {now.isoformat()}")
@@ -48,4 +50,6 @@ def main(root: Path = ROOT, now: datetime | None = None, out=print) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--batch-dir", help="folder for batch files, relative to the JS5 folder")
+    sys.exit(main(batch_dir=ap.parse_args().batch_dir))

@@ -358,13 +358,27 @@ def test_approved_only_with_a_matching_approve_py_record(root):
     assert approvals.read_text().splitlines() == lines          # still unchanged by the gate
 
 
-def test_empty_batch_is_never_approved(root):
+def test_empty_proposal_is_refused_even_with_an_approval(root):
+    # prompts/03_fixes.md item 2: REFUSED EMPTY_PROPOSAL, checked before the data age
     p = make_proposal(root, [job(0, loc="London, United Kingdom")])
     assert p["proposed_ids"] == [] and len(p["batches"]) == 1
     empty = p["batches"][0]
     assert do_approve(root, empty) == 0
-    r = gate.check(empty, NOW, root)
-    assert (r.outcome, r.reason_code) == (gate.DEFERRED, "EMPTY_BATCH")
+    for now in (NOW, FETCHED + timedelta(days=7)):          # fresh and stale alike
+        r = gate.check(empty, now, root)
+        assert (r.outcome, r.reason_code) == (gate.REFUSED, "EMPTY_PROPOSAL")
+        assert r.evidence["detail"] == "a yes to nothing is not a yes to something specific"
+
+
+def test_empty_proposal_still_writes_a_batch_file_and_never_overwrites(root):
+    p = make_proposal(root, [job(0, loc="London, United Kingdom")])
+    paths = proposal.write_batches(p, root / "runs" / "proposals" / "empty")
+    assert [x.name for x in paths] == ["batch_1.json"]
+    saved = json.loads(paths[0].read_text())
+    assert saved["postings"] == [] and saved["batch_index"] == 1
+    assert gate.check(saved, NOW, root).reason_code == "EMPTY_PROPOSAL"
+    with pytest.raises(FileExistsError):
+        proposal.write_batches(p, root / "runs" / "proposals" / "empty")
 
 
 def test_tampered_listing_body_is_refused(root):

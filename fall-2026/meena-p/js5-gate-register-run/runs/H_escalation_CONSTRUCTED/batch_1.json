@@ -1,0 +1,38 @@
+{
+  "batch_count": 1,
+  "batch_index": 1,
+  "evidence": {
+    "constructed-clearance-1": {
+      "url_check": {
+        "constructed": true,
+        "final_status": 200,
+        "final_url": "https://example.invalid/constructed/constructed-clearance-1",
+        "request_time": "2026-12-14T00:15:01.527312+00:00",
+        "result": "open"
+      },
+      "watcher_a": "KEPT",
+      "watcher_b": "keep"
+    }
+  },
+  "fingerprint_at_build": "2b62423711cc8e8ecafba798a5c30525de23924a5370058145b5c1e88cfd4dd6",
+  "listing_bodies": {
+    "bb5dd8236d6e9cea4b82f19df9c8e39a0547e7bdf2583cba82de1d9f24b1c41f": "runs/H_escalation_CONSTRUCTED/CONSTRUCTED_listing.body"
+  },
+  "postings": [
+    {
+      "absolute_url": "https://example.invalid/constructed/constructed-clearance-1",
+      "id": "constructed-clearance-1",
+      "listing_sha256": "bb5dd8236d6e9cea4b82f19df9c8e39a0547e7bdf2583cba82de1d9f24b1c41f",
+      "location": "Austin, Texas, USA",
+      "pay_span_text": "$85,000 - $105,000 USD",
+      "sponsorship_result": "not_stated",
+      "title": "Junior Data Analyst"
+    }
+  ],
+  "scope": {
+    "board": "datadog",
+    "fetch_date": "2026-12-14",
+    "listing_fetched_at": "2026-12-14T00:14:31.527312+00:00",
+    "run_id": "CONSTRUCTED_escalation"
+  }
+}

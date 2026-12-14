@@ -25,6 +25,7 @@ No network: URL checks are made elsewhere and passed in.
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from . import checks, watcher_a, watcher_b
@@ -169,12 +170,30 @@ def load_url_checks(path) -> dict:
     return out
 
 
+def atomic_write(path, data: bytes, new: bool = True) -> Path:
+    """Write a temp file in the target's folder, then os.replace it onto the target
+    (prompts/03_fixes.md). new=True refuses to replace an existing file, so a recorded run
+    file is never overwritten."""
+    path = Path(path)
+    if new and path.exists():
+        raise FileExistsError(f"{path} already exists; not overwritten")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp-{os.getpid()}")
+    with open(tmp, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+    return path
+
+
 def write_batches(proposal: dict, out_dir) -> list[Path]:
+    """One file per batch, also when the proposal is empty (one batch with no postings), so the
+    gate's verdict on an empty proposal can be recorded. Never overwrites an existing file."""
     out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     for b in proposal["batches"]:
         path = out_dir / f"batch_{b['batch_index']}.json"
-        path.write_text(json.dumps(b, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-        paths.append(path)
+        data = (json.dumps(b, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+        paths.append(atomic_write(path, data))
     return paths

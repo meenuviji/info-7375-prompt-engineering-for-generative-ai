@@ -6,11 +6,14 @@ its own: APPROVED needs a record in runs/approvals.jsonl, which only scripts/app
 
 Order of the checks (the first one that fires decides):
  1. REFUSED   MALFORMED_BATCH           a bound or scope field is missing (no fingerprint)
+    REFUSED   EMPTY_PROPOSAL            no postings: "a yes to nothing is not a yes to something
+                                        specific" (prompts/03_fixes.md item 2; checked before the
+                                        data age, so an empty proposal is refused whatever its age)
  2. DEFERRED  BEYOND_BATCH_LIMIT        batch_index > 3 (section 6: batches beyond 3 tonight)
     DEFERRED  OVER_ATTENTION_BUDGET     more than 10 postings in the batch (section 6)
  3. DEFERRED  STALE_DATA                the listing fetch, or any posting's URL check, is more
                                         than 24 hours old at `now` (sections 2 and 4)
- 4. DEFERRED  EMPTY_BATCH               no postings: nothing for a person to review
+ 4. (removed 2026-12-13, prompts/03_fixes.md: was DEFERRED EMPTY_BATCH; now EMPTY_PROPOSAL in 1)
  5. REFUSED   LISTING_BODY_MISMATCH     a listing body named by the batch is missing, its sha256
                                         differs from the bound listing_sha256, or the posting is
                                         not in it (the gate cannot re-read what it would approve)
@@ -159,6 +162,11 @@ def check(batch: dict, now: datetime, root: Path = ROOT) -> GateResult:
     base = {"fingerprint": fp, "batch_index": batch.get("batch_index"), "postings": len(postings),
             "scope": {k: scope[k] for k in SCOPE_FIELDS}, "now": now.isoformat()}
 
+    # 1b. an empty proposal is refused (prompts/03_fixes.md item 2)
+    if not postings:
+        return GateResult(REFUSED, "EMPTY_PROPOSAL",
+                          {**base, "detail": "a yes to nothing is not a yes to something specific"})
+
     # 2. attention budget (section 6)
     index = batch.get("batch_index")
     if not isinstance(index, int) or index < 1:
@@ -187,10 +195,6 @@ def check(batch: dict, now: datetime, root: Path = ROOT) -> GateResult:
     if stale:
         return GateResult(DEFERRED, "STALE_DATA", {**base, "max_age_hours": 24, "stale": stale,
                                                    "detail": "refresh the listing and URL checks first"})
-
-    # 4. nothing to review
-    if not postings:
-        return GateResult(DEFERRED, "EMPTY_BATCH", {**base, "detail": "the batch has no postings"})
 
     # 5. the gate re-reads the listing bodies it would approve
     texts, problems = _descriptions(batch, root)

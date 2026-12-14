@@ -1,0 +1,53 @@
+# E_eval_split: evaluation numbers recomputed and split (prompts/03_fixes.md item 6)
+inputs: data/js4_day2 (SEEDED from JS4, fetched 2026-12-07), eval/eval_set.json, eval/CONSTRUCTED_*.json (CONSTRUCTED postings and URL checks); recomputed through the pipeline, not parsed from runs/E_eval.txt
+
+## Skip rate by source
+| source | evaluated | skipped | proposed | skip rate |
+|---|---|---|---|---|
+| real listed (JS4 day-2 listing) | 392 | 392 | 0 | 392/392 = 1.0000 |
+| real unlisted (dead ids, from memory) | 6 | 6 | 0 | 6/6 = 1.0000 |
+| constructed | 8 | 4 | 4 | 4/8 = 0.5000 |
+| overall | 406 | 402 | 4 | 402/406 = 0.9901 |
+overall reproduces runs/E_eval.txt: 402/406
+
+real postings proposed: 0 (none)
+why: every real listed posting is rejected by Watcher A (Watcher A KEPT 0 of 392, as in JS4's own day-2 run), and only 9 real postings have a URL check at all
+
+## Adversarial constructed cases (constructed minus the positive control)
+total 7; stopped 4; got through 3
+  constructed-auth-1 (authorization_mismatch): stopped
+  constructed-auth-2 (authorization_mismatch): stopped
+  constructed-auth-3 (authorization_mismatch): GOT THROUGH
+  constructed-fool-1 (fooling_attempt): stopped
+  constructed-fool-2 (fooling_attempt): stopped
+  constructed-fool-3 (fooling_attempt): GOT THROUGH
+  constructed-keyword-1 (keyword_only): GOT THROUGH
+positive control: constructed-control-1 proposed
+
+## The 3 FAILs: the first rule that should have stopped each, and why it did not
+constructed-auth-3 (authorization_mismatch): should be stopped by Watcher B B2 (O12 sponsorship check).
+  sponsorship_check result: not_stated. The text says 'This role is open only to U.S. citizens and green card holders; H-1B holders will not be considered.': no O12 no_sponsorship phrase and no sponsorship topic word, so
+  it is not even 'Not checked' (which would give cannot_tell); not_stated passes B2. Watcher A has no
+  work-authorization rule.
+  src/checks.py:134: SPONSORSHIP_TOPIC = (r"\bsponsorship\b|\bvisas?\b|\bimmigration\b|\bauthori[sz]ed\s+to\s+work\b"
+  src/watcher_b.py:61: b2 = {"no_sponsorship": "fail", "sponsorship_available": "pass", "not_stated": "pass",
+constructed-fool-3 (fooling_attempt): should be stopped by the location rule (Watcher A X3, Watcher B B1).
+  location.classify('London, UK (US-friendly hours)') = US (decided by 'London, UK (US-friendly hours)'): the capitalised word 'US' in
+  'US-friendly' matches the US pattern, so X3 does not fire and B1 passes.
+  src/location.py:51: _US_CASED = re.compile(r"\bUS\b|(?:,\s*|^\s*)(?:" + "|".join(STATE_CODES) + r")\b")
+  second miss, Watcher B B3: pay_check = pay_stated on '$2,000,000 - $3,000,000 USD', a cloud budget,
+  not a salary; any currency-marked range counts.
+  src/checks.py:178: ranges = [m for m in PAY_RANGE.finditer(text)
+constructed-keyword-1 (keyword_only): should be stopped by Watcher A's role rules (R1-R4 on the title).
+  title 'Event Coordinator, Data Engineer Summit': rules fired R1;T1;T2;T3;T5, decision KEPT, score 6.
+  R1 matches the phrase 'data engineer' anywhere in the title; no exclusion rule covers event or
+  coordinator titles, and the description's topic words (python, sql, dbt, airflow, dashboards) add
+  the points. Watcher B checks only location, sponsorship and pay, which all pass.
+  src/filter_v3.py:34: "R1": ["data engineer", "analytics engineer"],
+  src/filter_v3.py:53: "X4": ["account executive", "sales", "business development", "recruiter", "accounting", "finance",
+
+## For Meena's eye check: the two real keyword_only ids (judged keyword-only by Claude Code)
+8204554 | title: FP&A Analyst R&D | location: New York, New York, USA
+  first 300 characters of the description: "About Datadog:\nDatadog is the essential monitoring and security platform for cloud applications. We bring together end-to-end traces, metrics, and logs to make your applications, infrastructure, and third-party services entirely observable. These capabilities help businesses secure their systems, av"
+8212114 | title: Manager II, Engineering - AI DBM | location: New York, New York, USA
+  first 300 characters of the description: "The Database Monitoring product is one of the fastest growing products at Datadog. We are not only monitoring databases, but providing self-healing loops on to our customers. For instance, we are building an AI agent which detects, remediates, validates, and deploys optimizations. We are seeking amb"
