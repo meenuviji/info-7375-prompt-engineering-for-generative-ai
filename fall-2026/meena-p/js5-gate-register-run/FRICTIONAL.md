@@ -83,3 +83,15 @@ Overall, I learned that passing tests does not mean the entire agent is reliable
 I also learned that I need to be clear about which problems I found myself and which ones Claude found. In several cases, Claude identified the issue and I accepted the correction. That is different from finding the issue independently.
 
 My decision is still NARROW. I would use the agent to collect job postings and check URLs, but I would not depend on it to decide which jobs I should apply for yet.
+
+## 2026-12-13: Claude Code ran the R2/R6 fix pass in auto mode (40d853e)
+
+What happened: I pasted prompts/06_claims_fixes.md into Claude Code with auto mode on, although I meant to approve each command. Claude Code reported that it stayed inside the prompt's rules; I checked afterwards that git status showed only the ten allowed files before committing 40d853e. It also changed scripts/check_claims.py so that --claims-md may replace CLAIMS.md, and said so in its report.
+
+What I did / learned: What I did: I checked the evaluation set, the test count and the live-run date myself in Terminal instead of simply accepting Claude's review findings.
+
+## 2026-12-13: editing AUDIT_NOTE.md in TextEdit changed my committed predictions (57286bf)
+
+What happened: I opened AUDIT_NOTE.md directly in TextEdit while filling in sections 2-4, and git then showed the title and all five prediction lines as changed. I restored the file from commit 1c4f353 and added sections 2-4 with a script that refuses to run if section 1 differs (57286bf: 109 lines added, 3 deleted, only the placeholders).
+
+What I did / learned: What I learned: I initially focused on the high skip rate and the passing tests, but after reviewing the results, I realized that neither proves the agent can find suitable jobs, especially when all 190 labelled evaluation cases expect a skip.

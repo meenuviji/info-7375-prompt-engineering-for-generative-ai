@@ -50,7 +50,11 @@ Records written by Claude Code's scripts when Meena ran them (2026-12-14 UTC):
   [prompts/04_live_tools.md](prompts/04_live_tools.md) and [prompts/05_docs.md](prompts/05_docs.md).
 - Review of terminal output between steps.
 - Skeletons, facts only, for the APPROVAL.md amendments and the CONTROLLED_FAILURE.md note.
-- The review in `review/`, when added.
+- The review in `review/`, review/claude_review_2026-12-13.md (2026-12-13, saved verbatim).
+- Review of the FRICTIONAL.md draft before commit 1c4f353, with suggested attribution rewording.
+- The wording change "unchanged in substance" to "unchanged" in the APPROVAL.md amendments preamble.
+- The Claude Code prompt in prompts/06_claims_fixes.md.
+- Skeletons, with facts from the records and blanks for Meena, for AUDIT_NOTE.md sections 2-4 and SIGNOFF.md.
 
 ## Written or decided by Meena
 
