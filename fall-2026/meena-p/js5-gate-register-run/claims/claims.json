@@ -180,8 +180,20 @@
     },
     {
       "id": "C12",
-      "claim": "0 real Dec 6 postings (SEEDED from JS4) showed the constructed-auth-3 gap.",
+      "claim": "Of the real Dec 6 postings (SEEDED from JS4), 1 matched the narrow work-authorization pattern in runs/E_auth_wording_real.txt (U.S. citizen(s), green card, permanent residen..., H-1B, security clearance, clearance(s), must be (legally) authorized) outside the equal-opportunity sentence, and 0 of that 1 came out not_stated (its sponsorship_check was Not checked).",
       "evidence": [
+        {
+          "file": "runs/E_auth_wording_real.txt",
+          "must_contain": "pattern (case-insensitive): u\\.?s\\.?\\s+citizens?\\b(?!hip)|green\\s+card|permanent\\s+residen|\\bh-?1b\\b|security\\s+clearance|\\bclearances?\\b|must\\s+be\\s+(?:legally\\s+)?authori[sz]ed"
+        },
+        {
+          "file": "runs/E_auth_wording_real.txt",
+          "must_contain": "HITS (postings with a match outside the EEO sentence): 1"
+        },
+        {
+          "file": "runs/E_auth_wording_real.txt",
+          "must_contain": "8328266 | Immigration and Mobility Program Lead | sponsorship_check: Not checked"
+        },
         {
           "file": "runs/E_auth_wording_real.txt",
           "must_contain": "hits whose sponsorship_check result is not_stated: 0 of 1"
@@ -191,11 +203,11 @@
     },
     {
       "id": "C13",
-      "claim": "The offline test suite passed: 86 tests.",
+      "claim": "The offline test suite passed: 92 tests, in the documentation pass (prompts/05_docs.md).",
       "evidence": [
         {
-          "file": "runs/C_tests_live_tools.txt",
-          "must_contain": "86 passed"
+          "file": "runs/C_tests_docs.txt",
+          "must_contain": "92 passed"
         }
       ],
       "status_expected": "SUPPORTED"

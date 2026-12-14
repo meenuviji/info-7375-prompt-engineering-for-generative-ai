@@ -64,7 +64,7 @@ Each line names the record it produced.
   [runs/H_escalation_CONSTRUCTED.txt](runs/H_escalation_CONSTRUCTED.txt).
 - Test suites after the fix pass and the live-run tools passed:
   [runs/C_tests_fixes.txt](runs/C_tests_fixes.txt), [runs/C_tests_live_tools.txt](runs/C_tests_live_tools.txt)
-  (86 tests); this documentation pass: [runs/C_tests_docs.txt](runs/C_tests_docs.txt).
+  (86 tests); this documentation pass: [runs/C_tests_docs.txt](runs/C_tests_docs.txt) (92 tests).
 - The live run (run id 20261214T005759Z) fetched 405 postings with 1 request; Watcher A kept 0,
   nothing was proposed, and the gate said REFUSED EMPTY_PROPOSAL:
   [runs/L_20261214T005759Z/LIVE_RUN.txt](runs/L_20261214T005759Z/LIVE_RUN.txt).

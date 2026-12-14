@@ -1,0 +1,29 @@
+PASS  required_files  README.md  exists and is not empty
+PASS  required_files  APPROVAL.md  exists and is not empty
+PASS  required_files  REGISTER.md  exists and is not empty
+PASS  required_files  CONTROLLED_FAILURE.md  exists and is not empty
+PASS  required_files  CLAIMS.md  exists and is not empty
+PASS  required_files  AUDIT_NOTE.md  exists and is not empty
+PASS  required_files  DECISION.md  exists and is not empty
+SKIP  required_files  SIGNOFF.md  does not exist yet (build stage)
+PASS  required_files  SOURCES.md  exists and is not empty
+PASS  required_files  FRICTIONAL.md  exists and is not empty
+PASS  required_files  packet/01_brief.md  exists and is not empty
+PASS  required_files  packet/02_data_boundary.md  exists and is not empty
+PASS  required_files  packet/03_action_surface_map.md  exists and is not empty
+PASS  required_files  packet/04_plan.md  exists and is not empty
+PASS  required_files  packet/05_gates.md  exists and is not empty
+PASS  required_files  packet/06_premortem.md  exists and is not empty
+PASS  required_files  packet/07_evidence.md  exists and is not empty
+PASS  required_files  packet/08_artifact.md  exists and is not empty
+PASS  required_files  packet/09_audit_note.md  exists and is not empty
+PASS  required_files  packet/10_transfer_reflection.md  exists and is not empty
+PASS  required_files  .  all 122 tracked files are non-empty (.gitkeep exempt)
+PASS  commit_named_paths  .  42 path(s) named in 13 commit(s) exist at HEAD or are allow-listed
+PASS  approval_before_gate  APPROVAL.md < src/gate.py  APPROVAL.md first added in 745be8d, older than src/gate.py first added in cba7243
+PASS  approval_before_gate  CONTROLLED_FAILURE.md < runs/F_controlled_failure.txt  CONTROLLED_FAILURE.md first added in a143635, older than runs/F_controlled_failure.txt first added in 11063f9
+PASS  frictional_dated  FRICTIONAL.md  11 entries dated, each citing a commit or a prompts/ path
+SKIP  zip_matches  -  no --zip given
+PASS  citations  CLAIMS.md, README.md, AUDIT_NOTE.md, DECISION.md, packet/01_brief.md, packet/02_data_boundary.md, packet/03_action_surface_map.md, packet/04_plan.md, packet/05_gates.md, packet/06_premortem.md, packet/07_evidence.md, packet/08_artifact.md, packet/09_audit_note.md, packet/10_transfer_reflection.md  59 runs/ citation(s), all exist and are non-empty
+PASS  links  *.md, packet/*.md  129 link(s) in 20 file(s): relative links resolve, repository links pinned
+summary: 26 PASS, 0 FAIL, 2 SKIP (stage build)

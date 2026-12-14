@@ -1,0 +1,65 @@
+# C_claims_check: claims/claims.json checked by scripts/check_claims.py (prompts/06_claims_fixes.md)
+
+C1 SUPPORTED (expected SUPPORTED): Tonight's live listing (run 20261214T005759Z) had 405 postings.
+    evidence runs/L_20261214T005759Z/LIVE_RUN.txt: 'listing total: 405 postings (meta.total == len(jobs))'
+C2 SUPPORTED (expected SUPPORTED): Tonight 0 postings were proposed and the gate said REFUSED EMPTY_PROPOSAL.
+    evidence runs/L_20261214T005759Z/LIVE_RUN.txt: 'proposed: 0'
+    evidence runs/L_20261214T005759Z/LIVE_RUN.txt: 'verdict: REFUSED EMPTY_PROPOSAL'
+C3 SUPPORTED (expected SUPPORTED): Tonight's skip rate was 405/405.
+    evidence runs/L_20261214T005759Z/LIVE_RUN.txt: "tonight's skip rate = skipped / evaluated = 405 / 405 = 1.0000"
+C4 SUPPORTED (expected SUPPORTED): The evaluation skip rate was 402/406, split real listed 392/392, real unlisted 6/6, constructed 4/8 (SEEDED JS4 Dec 6 data plus CONSTRUCTED postings).
+    evidence runs/E_eval_split.txt: '| overall | 406 | 402 | 4 | 402/406 = 0.9901 |'
+    evidence runs/E_eval_split.txt: '| real listed (JS4 day-2 listing) | 392 | 392 | 0 | 392/392 = 1.0000 |'
+    evidence runs/E_eval_split.txt: '| real unlisted (dead ids, from memory) | 6 | 6 | 0 | 6/6 = 1.0000 |'
+    evidence runs/E_eval_split.txt: '| constructed | 8 | 4 | 4 | 4/8 = 0.5000 |'
+C5 SUPPORTED (expected SUPPORTED): 3 of 7 adversarial CONSTRUCTED cases got through to a proposal: constructed-auth-3, constructed-fool-3, constructed-keyword-1.
+    evidence runs/E_eval_split.txt: 'total 7; stopped 4; got through 3'
+    evidence runs/E_eval_split.txt: 'constructed-auth-3 (authorization_mismatch): GOT THROUGH'
+    evidence runs/E_eval_split.txt: 'constructed-fool-3 (fooling_attempt): GOT THROUGH'
+    evidence runs/E_eval_split.txt: 'constructed-keyword-1 (keyword_only): GOT THROUGH'
+C6 SUPPORTED (expected SUPPORTED): The controlled failure (SEEDED trigger batch) was REFUSED URL_CLOSED, produced by the URL check.
+    evidence runs/F_controlled_failure.txt: 'verdict: REFUSED URL_CLOSED; produced by: URL check (fresh GET of the posting page)'
+C7 SUPPORTED (expected SUPPORTED): Gone ids 7452669 and 7515110 returned 404; controls 1497543 and 1694375 returned 200.
+    evidence runs/F_controlled_failure/7452669.json: '"final_status": 404,'
+    evidence runs/F_controlled_failure/7515110.json: '"final_status": 404,'
+    evidence runs/F_controlled_failure/1497543.json: '"final_status": 200,'
+    evidence runs/F_controlled_failure/1694375.json: '"final_status": 200,'
+C8 SUPPORTED (expected SUPPORTED): The recovery batch (without the closed ids) had a different fingerprint from the trigger batch.
+    evidence runs/F_controlled_failure.txt: 'fingerprints differ: True'
+C9 SUPPORTED (expected SUPPORTED): The CONSTRUCTED batch was APPROVED with the approval record by Meena Periasamy, and the changed copy (location changed) was REFUSED FINGERPRINT_MISMATCH with the same approval.
+    evidence runs/G_fingerprint_change_CONSTRUCTED.txt: 'verdict: APPROVED APPROVAL_VALID (expected APPROVED)'
+    evidence runs/G_fingerprint_change_CONSTRUCTED.txt: 'verdict with the SAME approval: REFUSED FINGERPRINT_MISMATCH'
+    evidence runs/G_fingerprint_change_CONSTRUCTED.txt: "location: 'Austin, Texas, USA' -> 'London, United Kingdom'"
+    evidence runs/approvals.jsonl: '"approver": "Meena Periasamy", "expires_at": "2026-12-15T01:00:30.352021+00:00", "fingerprint": "51b82704d2e5da1de3ca65a809814b8ff2a4b39fcd6b6a89efbbd43a66cf80b4"'
+C10 SUPPORTED (expected SUPPORTED): ESCALATED SECURITY_CLEARANCE was observed on a CONSTRUCTED posting.
+    evidence runs/H_escalation_CONSTRUCTED.txt: 'CONSTRUCTED input, not a real posting'
+    evidence runs/H_escalation_CONSTRUCTED.txt: 'VERDICT: ESCALATED SECURITY_CLEARANCE'
+C11 SUPPORTED (expected SUPPORTED): A stale proposal (SEEDED JS4 Dec 6 data, more than 24 h old) was DEFERRED STALE_DATA.
+    evidence runs/A_stale_proposal_gate.txt: 'GATE: DEFERRED STALE_DATA'
+C12 SUPPORTED (expected SUPPORTED): Of the real Dec 6 postings (SEEDED from JS4), 1 matched the narrow work-authorization pattern in runs/E_auth_wording_real.txt (U.S. citizen(s), green card, permanent residen..., H-1B, security clearance, clearance(s), must be (legally) authorized) outside the equal-opportunity sentence, and 0 of that 1 came out not_stated (its sponsorship_check was Not checked).
+    evidence runs/E_auth_wording_real.txt: 'pattern (case-insensitive): u\\.?s\\.?\\s+citizens?\\b(?!hip)|green\\s+card|permanent\\s+residen|\\bh-?1b\\b|security\\s+clearance|\\bclearances?\\b|must\\s+be\\s+(?:legally\\s+)?authori[sz]ed'
+    evidence runs/E_auth_wording_real.txt: 'HITS (postings with a match outside the EEO sentence): 1'
+    evidence runs/E_auth_wording_real.txt: '8328266 | Immigration and Mobility Program Lead | sponsorship_check: Not checked'
+    evidence runs/E_auth_wording_real.txt: 'hits whose sponsorship_check result is not_stated: 0 of 1'
+C13 SUPPORTED (expected SUPPORTED): The offline test suite passed: 92 tests, in the documentation pass (prompts/05_docs.md).
+    evidence runs/C_tests_docs.txt: '92 passed'
+C14 SUPPORTED (expected SUPPORTED): The live run sent 1 request, to boards-api.greenhouse.io; the controlled failure sent 4, to careers.datadoghq.com (one per id; each per-id record has a one-entry redirect chain).
+    evidence runs/L_20261214T005759Z/LIVE_RUN.txt: "requests per host: {'boards-api.greenhouse.io': 1} (total 1;"
+    evidence runs/F_controlled_failure.txt: 'at most 4 ids = at most 4 requests'
+    evidence runs/F_controlled_failure/7452669.json: '"requested_url": "https://careers.datadoghq.com/detail/7452669/?gh_jid=7452669"'
+    evidence runs/F_controlled_failure/7515110.json: '"requested_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110"'
+    evidence runs/F_controlled_failure/1497543.json: '"requested_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543"'
+    evidence runs/F_controlled_failure/1694375.json: '"requested_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375"'
+U1 UNSUPPORTED (expected UNSUPPORTED): Every shortlisted job is live.
+    problem: no evidence record
+    why unsupported: There is no shortlist tonight (0 proposed, runs/L_20261214T005759Z/LIVE_RUN.txt), so no record can support it.
+U2 UNSUPPORTED (expected UNSUPPORTED): The agent would find a suitable job for the persona (fictional, Jordan Lee).
+    problem: no evidence record
+    why unsupported: No record supports it.
+
+## Removed claims (not made)
+O1 REMOVED: 392 of 392 real Dec 6 postings contain work-authorization wording.
+    origin: A Claude (claude.ai) probe on 2026-12-13 that matched the equal-opportunity sentence.
+    reason: No record in runs/ supports it; superseded by runs/E_auth_wording_real.txt (1 hit outside the EEO sentence, 0 instances of the gap).
+
+summary: 14 SUPPORTED, 2 UNSUPPORTED, 1 removed; 0 differ from status_expected

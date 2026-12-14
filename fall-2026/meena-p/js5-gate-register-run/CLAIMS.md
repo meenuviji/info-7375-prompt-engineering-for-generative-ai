@@ -1,6 +1,6 @@
 # CLAIMS
 
-Generated from [claims/claims.json](claims/claims.json) by `scripts/check_claims.py --claims-md` and checked by [scripts/check_claims.py](scripts/check_claims.py). The status column is copied from [runs/C_claims_check.txt](runs/C_claims_check.txt). A claim is SUPPORTED only if every evidence file exists, is non-empty, is tracked by git and contains the exact string listed under it in claims/claims.json.
+Generated from [claims/claims.json](claims/claims.json) by `scripts/check_claims.py --claims-md` and checked by [scripts/check_claims.py](scripts/check_claims.py). The status column is copied from [runs/C_claims_check_06.txt](runs/C_claims_check_06.txt), which supersedes [runs/C_claims_check.txt](runs/C_claims_check.txt) (kept unchanged as the earlier record). A claim is SUPPORTED only if every evidence file exists, is non-empty, is tracked by git and contains the exact string listed under it in claims/claims.json.
 
 SEEDED = copied from JS4 (data/js4_day2, fetched 2026-12-07). CONSTRUCTED = made up for a test, not a real posting. Live = fetched on 2026-12-14 UTC by scripts/live_run.py and scripts/controlled_failure.py.
 
@@ -17,8 +17,8 @@ SEEDED = copied from JS4 (data/js4_day2, fetched 2026-12-07). CONSTRUCTED = made
 | C9 | The CONSTRUCTED batch was APPROVED with the approval record by Meena Periasamy, and the changed copy (location changed) was REFUSED FINGERPRINT_MISMATCH with the same approval. | [runs/G_fingerprint_change_CONSTRUCTED.txt](runs/G_fingerprint_change_CONSTRUCTED.txt)<br>[runs/approvals.jsonl](runs/approvals.jsonl) | SUPPORTED |
 | C10 | ESCALATED SECURITY_CLEARANCE was observed on a CONSTRUCTED posting. | [runs/H_escalation_CONSTRUCTED.txt](runs/H_escalation_CONSTRUCTED.txt) | SUPPORTED |
 | C11 | A stale proposal (SEEDED JS4 Dec 6 data, more than 24 h old) was DEFERRED STALE_DATA. | [runs/A_stale_proposal_gate.txt](runs/A_stale_proposal_gate.txt) | SUPPORTED |
-| C12 | 0 real Dec 6 postings (SEEDED from JS4) showed the constructed-auth-3 gap. | [runs/E_auth_wording_real.txt](runs/E_auth_wording_real.txt) | SUPPORTED |
-| C13 | The offline test suite passed: 86 tests. | [runs/C_tests_live_tools.txt](runs/C_tests_live_tools.txt) | SUPPORTED |
+| C12 | Of the real Dec 6 postings (SEEDED from JS4), 1 matched the narrow work-authorization pattern in runs/E_auth_wording_real.txt (U.S. citizen(s), green card, permanent residen..., H-1B, security clearance, clearance(s), must be (legally) authorized) outside the equal-opportunity sentence, and 0 of that 1 came out not_stated (its sponsorship_check was Not checked). | [runs/E_auth_wording_real.txt](runs/E_auth_wording_real.txt) | SUPPORTED |
+| C13 | The offline test suite passed: 92 tests, in the documentation pass (prompts/05_docs.md). | [runs/C_tests_docs.txt](runs/C_tests_docs.txt) | SUPPORTED |
 | C14 | The live run sent 1 request, to boards-api.greenhouse.io; the controlled failure sent 4, to careers.datadoghq.com (one per id; each per-id record has a one-entry redirect chain). | [runs/L_20261214T005759Z/LIVE_RUN.txt](runs/L_20261214T005759Z/LIVE_RUN.txt)<br>[runs/F_controlled_failure.txt](runs/F_controlled_failure.txt)<br>[runs/F_controlled_failure/7452669.json](runs/F_controlled_failure/7452669.json)<br>[runs/F_controlled_failure/7515110.json](runs/F_controlled_failure/7515110.json)<br>[runs/F_controlled_failure/1497543.json](runs/F_controlled_failure/1497543.json)<br>[runs/F_controlled_failure/1694375.json](runs/F_controlled_failure/1694375.json) | SUPPORTED |
 
 C14: check_claims.py confirms each per-id file names its careers.datadoghq.com URL; the count of 4 requests is read from four files with one redirect-chain entry each, which must_contain cannot count.

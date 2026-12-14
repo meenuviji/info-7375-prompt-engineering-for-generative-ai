@@ -10,13 +10,16 @@ Otherwise it is UNSUPPORTED, with each reason listed. Removed claims are listed 
 Exit 1 if a claim expected SUPPORTED is UNSUPPORTED (or a claim expected UNSUPPORTED is SUPPORTED).
 
   .venv/bin/python scripts/check_claims.py                 # print only; writes nothing
-  .venv/bin/python scripts/check_claims.py --write         # also write runs/C_claims_check.txt (new file)
+  .venv/bin/python scripts/check_claims.py --write         # also write runs/C_claims_check_06.txt (new file)
   .venv/bin/python scripts/check_claims.py --claims-md     # also write CLAIMS.md from claims.json and the
-                                                           # statuses in runs/C_claims_check.txt (new file)
+                                                           # statuses in runs/C_claims_check_06.txt
+                                                           # (CLAIMS.md is generated, so it is replaced)
   .venv/bin/python scripts/check_claims.py --packet-links  # also check every link in packet/*.md with
                                                            # audit_submission.py's link checker and write
                                                            # runs/C_packet_links.txt (new file)
-Files are written as a temp file in the same folder, then os.replace; an existing file is never replaced.
+Files are written as a temp file in the same folder, then os.replace; an existing runs/ file is never replaced.
+runs/C_claims_check.txt (prompts/05_docs.md) is the earlier record, kept unchanged; prompts/06_claims_fixes.md
+moved OUT to runs/C_claims_check_06.txt, which supersedes it.
 """
 
 import argparse
@@ -29,14 +32,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CLAIMS = Path("claims/claims.json")
-OUT = Path("runs/C_claims_check.txt")
+OUT = Path("runs/C_claims_check_06.txt")
+EARLIER = Path("runs/C_claims_check.txt")
 CLAIMS_MD = Path("CLAIMS.md")
 PACKET_LINKS = Path("runs/C_packet_links.txt")
 STATUS_LINE = re.compile(r"^(?P<id>[A-Z]+\d+) (?P<status>SUPPORTED|UNSUPPORTED) ")
 
 
-def write_new(path: Path, text: str) -> None:
-    if path.exists():
+def write_new(path: Path, text: str, replace: bool = False) -> None:
+    if path.exists() and not replace:
         raise FileExistsError(f"{path} exists; not replaced")
     tmp = path.with_name(f".{path.name}.tmp-{os.getpid()}")
     with open(tmp, "w", encoding="utf-8") as f:
@@ -80,7 +84,7 @@ def evaluate(root: Path, data: dict, tracked: set[str]) -> list[dict]:
 
 
 def report(data: dict, results: list[dict]) -> tuple[list[str], int]:
-    lines = ["# C_claims_check: claims/claims.json checked by scripts/check_claims.py (prompts/05_docs.md)", ""]
+    lines = ["# C_claims_check: claims/claims.json checked by scripts/check_claims.py (prompts/06_claims_fixes.md)", ""]
     bad = 0
     for c, r in zip(data["claims"], results):
         ok = r["status"] == r["expected"]
@@ -111,7 +115,8 @@ def claims_md(data: dict, check_text: str) -> str:
     out = ["# CLAIMS", "",
            f"Generated from [claims/claims.json]({CLAIMS}) by `scripts/check_claims.py --claims-md` and checked "
            f"by [scripts/check_claims.py](scripts/check_claims.py). The status column is copied from "
-           f"[{OUT}]({OUT}). A claim is SUPPORTED only if every evidence file exists, is non-empty, is "
+           f"[{OUT}]({OUT}), which supersedes [{EARLIER}]({EARLIER}) (kept unchanged as the earlier "
+           f"record). A claim is SUPPORTED only if every evidence file exists, is non-empty, is "
            "tracked by git and contains the exact string listed under it in claims/claims.json.", "",
            "SEEDED = copied from JS4 (data/js4_day2, fetched 2026-12-07). CONSTRUCTED = made up for a test, "
            "not a real posting. Live = fetched on 2026-12-14 UTC by scripts/live_run.py and "
@@ -169,7 +174,7 @@ def main(argv=None, root: Path = ROOT, tracked=None, out=print) -> int:
         write_new(root / OUT, "\n".join(lines) + "\n")
         out(f"wrote {OUT}")
     if args.claims_md:
-        write_new(root / CLAIMS_MD, claims_md(data, (root / OUT).read_text(encoding="utf-8")))
+        write_new(root / CLAIMS_MD, claims_md(data, (root / OUT).read_text(encoding="utf-8")), replace=True)
         out(f"wrote {CLAIMS_MD}")
     if args.packet_links:
         plines = packet_links(root)
