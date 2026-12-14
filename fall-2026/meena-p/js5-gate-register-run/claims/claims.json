@@ -1,0 +1,259 @@
+{
+  "note": "Claims for the JS5 final report (prompts/05_docs.md). Checked by scripts/check_claims.py; CLAIMS.md is generated from this file.",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Tonight's live listing (run 20261214T005759Z) had 405 postings.",
+      "evidence": [
+        {
+          "file": "runs/L_20261214T005759Z/LIVE_RUN.txt",
+          "must_contain": "listing total: 405 postings (meta.total == len(jobs))"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C2",
+      "claim": "Tonight 0 postings were proposed and the gate said REFUSED EMPTY_PROPOSAL.",
+      "evidence": [
+        {
+          "file": "runs/L_20261214T005759Z/LIVE_RUN.txt",
+          "must_contain": "proposed: 0"
+        },
+        {
+          "file": "runs/L_20261214T005759Z/LIVE_RUN.txt",
+          "must_contain": "verdict: REFUSED EMPTY_PROPOSAL"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C3",
+      "claim": "Tonight's skip rate was 405/405.",
+      "evidence": [
+        {
+          "file": "runs/L_20261214T005759Z/LIVE_RUN.txt",
+          "must_contain": "tonight's skip rate = skipped / evaluated = 405 / 405 = 1.0000"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C4",
+      "claim": "The evaluation skip rate was 402/406, split real listed 392/392, real unlisted 6/6, constructed 4/8 (SEEDED JS4 Dec 6 data plus CONSTRUCTED postings).",
+      "evidence": [
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "| overall | 406 | 402 | 4 | 402/406 = 0.9901 |"
+        },
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "| real listed (JS4 day-2 listing) | 392 | 392 | 0 | 392/392 = 1.0000 |"
+        },
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "| real unlisted (dead ids, from memory) | 6 | 6 | 0 | 6/6 = 1.0000 |"
+        },
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "| constructed | 8 | 4 | 4 | 4/8 = 0.5000 |"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C5",
+      "claim": "3 of 7 adversarial CONSTRUCTED cases got through to a proposal: constructed-auth-3, constructed-fool-3, constructed-keyword-1.",
+      "evidence": [
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "total 7; stopped 4; got through 3"
+        },
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "constructed-auth-3 (authorization_mismatch): GOT THROUGH"
+        },
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "constructed-fool-3 (fooling_attempt): GOT THROUGH"
+        },
+        {
+          "file": "runs/E_eval_split.txt",
+          "must_contain": "constructed-keyword-1 (keyword_only): GOT THROUGH"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C6",
+      "claim": "The controlled failure (SEEDED trigger batch) was REFUSED URL_CLOSED, produced by the URL check.",
+      "evidence": [
+        {
+          "file": "runs/F_controlled_failure.txt",
+          "must_contain": "verdict: REFUSED URL_CLOSED; produced by: URL check (fresh GET of the posting page)"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C7",
+      "claim": "Gone ids 7452669 and 7515110 returned 404; controls 1497543 and 1694375 returned 200.",
+      "evidence": [
+        {
+          "file": "runs/F_controlled_failure/7452669.json",
+          "must_contain": "\"final_status\": 404,"
+        },
+        {
+          "file": "runs/F_controlled_failure/7515110.json",
+          "must_contain": "\"final_status\": 404,"
+        },
+        {
+          "file": "runs/F_controlled_failure/1497543.json",
+          "must_contain": "\"final_status\": 200,"
+        },
+        {
+          "file": "runs/F_controlled_failure/1694375.json",
+          "must_contain": "\"final_status\": 200,"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C8",
+      "claim": "The recovery batch (without the closed ids) had a different fingerprint from the trigger batch.",
+      "evidence": [
+        {
+          "file": "runs/F_controlled_failure.txt",
+          "must_contain": "fingerprints differ: True"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C9",
+      "claim": "The CONSTRUCTED batch was APPROVED with the approval record by Meena Periasamy, and the changed copy (location changed) was REFUSED FINGERPRINT_MISMATCH with the same approval.",
+      "evidence": [
+        {
+          "file": "runs/G_fingerprint_change_CONSTRUCTED.txt",
+          "must_contain": "verdict: APPROVED APPROVAL_VALID (expected APPROVED)"
+        },
+        {
+          "file": "runs/G_fingerprint_change_CONSTRUCTED.txt",
+          "must_contain": "verdict with the SAME approval: REFUSED FINGERPRINT_MISMATCH"
+        },
+        {
+          "file": "runs/G_fingerprint_change_CONSTRUCTED.txt",
+          "must_contain": "location: 'Austin, Texas, USA' -> 'London, United Kingdom'"
+        },
+        {
+          "file": "runs/approvals.jsonl",
+          "must_contain": "\"approver\": \"Meena Periasamy\", \"expires_at\": \"2026-12-15T01:00:30.352021+00:00\", \"fingerprint\": \"51b82704d2e5da1de3ca65a809814b8ff2a4b39fcd6b6a89efbbd43a66cf80b4\""
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C10",
+      "claim": "ESCALATED SECURITY_CLEARANCE was observed on a CONSTRUCTED posting.",
+      "evidence": [
+        {
+          "file": "runs/H_escalation_CONSTRUCTED.txt",
+          "must_contain": "CONSTRUCTED input, not a real posting"
+        },
+        {
+          "file": "runs/H_escalation_CONSTRUCTED.txt",
+          "must_contain": "VERDICT: ESCALATED SECURITY_CLEARANCE"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C11",
+      "claim": "A stale proposal (SEEDED JS4 Dec 6 data, more than 24 h old) was DEFERRED STALE_DATA.",
+      "evidence": [
+        {
+          "file": "runs/A_stale_proposal_gate.txt",
+          "must_contain": "GATE: DEFERRED STALE_DATA"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C12",
+      "claim": "0 real Dec 6 postings (SEEDED from JS4) showed the constructed-auth-3 gap.",
+      "evidence": [
+        {
+          "file": "runs/E_auth_wording_real.txt",
+          "must_contain": "hits whose sponsorship_check result is not_stated: 0 of 1"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C13",
+      "claim": "The offline test suite passed: 86 tests.",
+      "evidence": [
+        {
+          "file": "runs/C_tests_live_tools.txt",
+          "must_contain": "86 passed"
+        }
+      ],
+      "status_expected": "SUPPORTED"
+    },
+    {
+      "id": "C14",
+      "claim": "The live run sent 1 request, to boards-api.greenhouse.io; the controlled failure sent 4, to careers.datadoghq.com (one per id; each per-id record has a one-entry redirect chain).",
+      "evidence": [
+        {
+          "file": "runs/L_20261214T005759Z/LIVE_RUN.txt",
+          "must_contain": "requests per host: {'boards-api.greenhouse.io': 1} (total 1;"
+        },
+        {
+          "file": "runs/F_controlled_failure.txt",
+          "must_contain": "at most 4 ids = at most 4 requests"
+        },
+        {
+          "file": "runs/F_controlled_failure/7452669.json",
+          "must_contain": "\"requested_url\": \"https://careers.datadoghq.com/detail/7452669/?gh_jid=7452669\""
+        },
+        {
+          "file": "runs/F_controlled_failure/7515110.json",
+          "must_contain": "\"requested_url\": \"https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110\""
+        },
+        {
+          "file": "runs/F_controlled_failure/1497543.json",
+          "must_contain": "\"requested_url\": \"https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543\""
+        },
+        {
+          "file": "runs/F_controlled_failure/1694375.json",
+          "must_contain": "\"requested_url\": \"https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375\""
+        }
+      ],
+      "status_expected": "SUPPORTED",
+      "note": "check_claims.py confirms each per-id file names its careers.datadoghq.com URL; the count of 4 requests is read from four files with one redirect-chain entry each, which must_contain cannot count."
+    },
+    {
+      "id": "U1",
+      "claim": "Every shortlisted job is live.",
+      "evidence": [],
+      "status_expected": "UNSUPPORTED",
+      "why_unsupported": "There is no shortlist tonight (0 proposed, runs/L_20261214T005759Z/LIVE_RUN.txt), so no record can support it."
+    },
+    {
+      "id": "U2",
+      "claim": "The agent would find a suitable job for the persona (fictional, Jordan Lee).",
+      "evidence": [],
+      "status_expected": "UNSUPPORTED",
+      "why_unsupported": "No record supports it."
+    }
+  ],
+  "removed": [
+    {
+      "id": "O1",
+      "claim": "392 of 392 real Dec 6 postings contain work-authorization wording.",
+      "origin": "A Claude (claude.ai) probe on 2026-12-13 that matched the equal-opportunity sentence.",
+      "reason": "No record in runs/ supports it; superseded by runs/E_auth_wording_real.txt (1 hit outside the EEO sentence, 0 instances of the gap).",
+      "superseded_by": "runs/E_auth_wording_real.txt"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# C_packet_links: every link in packet/*.md, checked with audit_submission.py's link checker (prompts/05_docs.md)
+
+OK   packet/01_brief.md:9 ../runs/L_20261214T005759Z/LIVE_RUN.txt
+OK   packet/01_brief.md:11 ../README.md
+OK   packet/01_brief.md:12 https://github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai/blob/7364691587b14542cf7bedd3d74a846e4dbda1c8/fall-2026/meena-p/js1-contract-and-watch/CONTRACT.md
+OK   packet/01_brief.md:13 https://github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai/blob/7364691587b14542cf7bedd3d74a846e4dbda1c8/fall-2026/meena-p/js3-filter-tool-score/FILTER.md
+OK   packet/02_data_boundary.md:7 ../config/run.json
+OK   packet/02_data_boundary.md:8 ../src/policy.py
+OK   packet/02_data_boundary.md:9 ../notes/terms_check_2026-12-13.md
+OK   packet/03_action_surface_map.md:7 ../src/policy.py
+OK   packet/03_action_surface_map.md:7 ../config/run.json
+OK   packet/03_action_surface_map.md:7 ../scripts/live_run.py
+OK   packet/03_action_surface_map.md:8 ../src/fetch_url.py
+OK   packet/03_action_surface_map.md:8 ../src/policy.py
+OK   packet/03_action_surface_map.md:8 ../scripts/live_run.py
+OK   packet/03_action_surface_map.md:8 ../scripts/controlled_failure.py
+OK   packet/03_action_surface_map.md:9 ../src/proposal.py
+OK   packet/03_action_surface_map.md:10 ../scripts/approve.py
+OK   packet/03_action_surface_map.md:10 ../src/gate.py
+OK   packet/03_action_surface_map.md:10 ../tests/test_gate.py
+OK   packet/03_action_surface_map.md:11 ../src/policy.py
+OK   packet/03_action_surface_map.md:12 ../src/policy.py
+OK   packet/03_action_surface_map.md:13 ../src/fetch.py
+OK   packet/03_action_surface_map.md:15 ../src/gate.py
+OK   packet/04_plan.md:6 ../APPROVAL.md
+OK   packet/04_plan.md:7 https://github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai/blob/7364691587b14542cf7bedd3d74a846e4dbda1c8/fall-2026/meena-p/js4-plan-evidence-memory/PLAN.md
+OK   packet/04_plan.md:8 https://github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai/blob/7364691587b14542cf7bedd3d74a846e4dbda1c8/fall-2026/meena-p/js4-plan-evidence-memory/REVIEW.md
+OK   packet/05_gates.md:7 ../runs/L_20261214T005759Z/LIVE_RUN.txt
+OK   packet/05_gates.md:8 ../runs/F_controlled_failure.txt
+OK   packet/05_gates.md:9 ../runs/F_controlled_failure.txt
+OK   packet/05_gates.md:10 ../runs/G_fingerprint_change_CONSTRUCTED.txt
+OK   packet/05_gates.md:11 ../runs/G_fingerprint_change_CONSTRUCTED.txt
+OK   packet/05_gates.md:12 ../runs/A_stale_proposal_gate.txt
+OK   packet/05_gates.md:13 ../runs/H_escalation_CONSTRUCTED.txt
+OK   packet/05_gates.md:15 ../src/gate.py
+OK   packet/05_gates.md:16 ../tests/test_gate.py
+OK   packet/06_premortem.md:5 ../CONTROLLED_FAILURE.md
+OK   packet/06_premortem.md:6 ../runs/F_controlled_failure.txt
+OK   packet/06_premortem.md:7 https://github.com/meenuviji/info-7375-prompt-engineering-for-generative-ai/blob/7364691587b14542cf7bedd3d74a846e4dbda1c8/fall-2026/meena-p/js4-plan-evidence-memory/PREMORTEM.md
+OK   packet/07_evidence.md:5 ../CLAIMS.md
+OK   packet/07_evidence.md:6 ../runs/C_claims_check.txt
+OK   packet/07_evidence.md:7 ../runs/E_eval_split.txt
+OK   packet/08_artifact.md:5 ../runs/L_20261214T005759Z/batches/batch_1.json
+OK   packet/08_artifact.md:6 ../runs/G_fingerprint_change_CONSTRUCTED/batch_1.json
+
+summary: 42 link(s), 42 OK, 0 FAIL
