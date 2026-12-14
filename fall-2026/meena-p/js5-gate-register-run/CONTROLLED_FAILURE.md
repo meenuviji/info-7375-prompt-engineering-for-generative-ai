@@ -15,3 +15,13 @@ What would prove me wrong: the gate returns APPROVED for a proposal that contain
 
 ## Result
 Filled in after the run, from runs/F_controlled_failure.txt.
+
+## Note added before the run (2026-12-13, before scripts/controlled_failure.py --live was run)
+
+The trigger as built (scripts/controlled_failure.py, prompts/03_fixes.md) differs from "How I will trigger it on purpose" above in two ways:
+1. The trigger proposal is bound to tonight's listing fetch time, not Dec 6. At its Dec 6 time the gate defers it as STALE_DATA first (runs/A_stale_proposal_gate.txt), so the URL check would never be the check that caught the closed posting.
+2. It does not pass through the watchers, because Watcher A kept 0 of 392 real postings on Dec 6 (runs/E_eval_split.txt), so a filtered trigger would be empty. It is labelled SEEDED and is never approved (APPROVAL.md AM4).
+
+The prediction is unchanged: the gate must give REFUSED URL_CLOSED (never APPROVED) for a trigger batch containing a posting whose page now returns 404 or redirects away, and the record must say the URL check produced that reason.
+
+In my words, why this change keeps the test honest: I made this change to isolate the URL check and verify that it independently detects a closed posting, rather than allowing the stale-data check or the watchers to prevent the intended failure from reaching the gate. By explicitly labelling the batch as SEEDED and making it ineligible for approval, I can test the failure without weakening the rules governing a genuine proposal.
