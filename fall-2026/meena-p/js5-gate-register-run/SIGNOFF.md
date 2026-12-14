@@ -48,7 +48,7 @@ Inputs are labelled throughout. SEEDED means copied from JS4. CONSTRUCTED means 
 - **The URL check has never run on a live proposal.** Its only live evidence is 4 SEEDED ids. A closed posting that still returns 200, with closure wording outside config/markers_v1.json, was not tested live (review R7).
 - **These gate reasons were seen only in tests:** ESCALATED SPONSORSHIP_WORDING, BEYOND_BATCH_LIMIT, OVER_ATTENTION_BUDGET, URL_NOT_CHECKED, URL_CHECK_BEFORE_LISTING, EXPIRED, WRONG_APPROVER (review R11).
 - **The terms check went ahead as a "conditional GO".** No record shows which applicable terms pages I read before the run. Permission to redistribute the raw posting bodies has also not been established (review R5).
-- **Some wording is still broader than its record.** The removed claim O1 and one README line still say "0 instances of the gap". The record supports only this: of the 1 posting a narrow pattern matched outside the equal-opportunity sentence, 0 came out not_stated (review R2).
+- **Some wording is still broader than its record.** The removed claim O1 (kept unchanged as history) still says "0 instances of the gap". The record supports only this: of the 1 posting a narrow pattern matched outside the equal-opportunity sentence, 0 came out not_stated (review R2).
 - **One evaluation label is disputed.** I disagreed with the keyword-only label for posting 8212114. I would still skip the posting because of its seniority and managerial responsibilities. The original evaluation label and counts remain unchanged (review R12).
 
 ## Not claiming

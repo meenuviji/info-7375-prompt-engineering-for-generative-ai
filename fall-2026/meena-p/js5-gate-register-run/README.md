@@ -58,7 +58,7 @@ Each line names the record it produced.
   (empty) proposal was REFUSED EMPTY_PROPOSAL:
   [runs/A_stale_proposal_gate_03fixes.txt](runs/A_stale_proposal_gate_03fixes.txt).
 - Work-authorization wording in the real Dec 6 postings was counted outside the equal-opportunity
-  sentence: 1 hit, 0 instances of the constructed-auth-3 gap:
+  sentence: 1 posting matched a narrow pattern, and it did not come out not_stated (its sponsorship check was Not checked):
   [runs/E_auth_wording_real.txt](runs/E_auth_wording_real.txt).
 - A CONSTRUCTED posting that mentions a security clearance was ESCALATED:
   [runs/H_escalation_CONSTRUCTED.txt](runs/H_escalation_CONSTRUCTED.txt).
@@ -76,7 +76,7 @@ Each line names the record it produced.
   REFUSED FINGERPRINT_MISMATCH: [runs/G_fingerprint_change_CONSTRUCTED.txt](runs/G_fingerprint_change_CONSTRUCTED.txt),
   approval record in [runs/approvals.jsonl](runs/approvals.jsonl).
 - Every claim in [CLAIMS.md](CLAIMS.md) was checked against its evidence:
-  [runs/C_claims_check.txt](runs/C_claims_check.txt); the packet's links:
+  [runs/C_claims_check_06.txt](runs/C_claims_check_06.txt) (supersedes [runs/C_claims_check.txt](runs/C_claims_check.txt)); the packet's links:
   [runs/C_packet_links.txt](runs/C_packet_links.txt).
 
 ## Seeded, constructed, live
@@ -103,12 +103,12 @@ Meena: [notes/eye_check_2026-12-13.md](notes/eye_check_2026-12-13.md). The label
 | Approval contract | [APPROVAL.md](APPROVAL.md) (sections 1-6 and amendments AM1-AM4) |
 | Gate code | [src/gate.py](src/gate.py), [src/fingerprint.py](src/fingerprint.py), [src/proposal.py](src/proposal.py), [scripts/approve.py](scripts/approve.py) |
 | Gate tests | [tests/test_gate.py](tests/test_gate.py), [tests/test_controlled_failure.py](tests/test_controlled_failure.py), [tests/test_live_tools.py](tests/test_live_tools.py), [tests/test_check_claims.py](tests/test_check_claims.py) |
-| Register | REGISTER.md (written by Meena) |
+| Register | [REGISTER.md](REGISTER.md) (written by Meena) |
 | Controlled failure | [CONTROLLED_FAILURE.md](CONTROLLED_FAILURE.md) and [runs/F_controlled_failure.txt](runs/F_controlled_failure.txt) |
 | Claims | [CLAIMS.md](CLAIMS.md), generated from [claims/claims.json](claims/claims.json) |
 | Packet (ten documents) | [packet/01_brief.md](packet/01_brief.md) to [packet/10_transfer_reflection.md](packet/10_transfer_reflection.md) |
-| Audit note | AUDIT_NOTE.md (written by Meena) |
-| Decision | DECISION.md (written by Meena) |
-| Sign-off | SIGNOFF.md (written by Meena) |
+| Audit note | [AUDIT_NOTE.md](AUDIT_NOTE.md) (written by Meena) |
+| Decision | [DECISION.md](DECISION.md) (written by Meena) |
+| Sign-off | [SIGNOFF.md](SIGNOFF.md) (written by Meena) |
 | Sources | [SOURCES.md](SOURCES.md) |
-| Frictional log | FRICTIONAL.md (written by Meena) |
+| Frictional log | [FRICTIONAL.md](FRICTIONAL.md) (written by Meena) |
