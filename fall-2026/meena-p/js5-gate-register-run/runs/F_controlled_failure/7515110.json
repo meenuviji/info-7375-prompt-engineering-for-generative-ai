@@ -1,0 +1,26 @@
+{
+  "body_file": "runs/F_controlled_failure/7515110.body",
+  "body_sha256": "964a3aca4faaf1bf2c1f67a58eb40949e3aa2e0277ae04b1c82d91ec6fe5fd87",
+  "check": "liveness_url",
+  "closed_by": "status 404",
+  "date_header": "Mon, 14 Dec 2026 00:59:24 GMT",
+  "detail": null,
+  "final_status": 404,
+  "final_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110",
+  "id": "7515110",
+  "marker_version": "markers_v1",
+  "reason_code": null,
+  "redirect_chain": [
+    {
+      "date_header": "Mon, 14 Dec 2026 00:59:24 GMT",
+      "location": null,
+      "request_time": "2026-12-14T00:59:24.581179+00:00",
+      "status": 404,
+      "url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110"
+    }
+  ],
+  "request_time": "2026-12-14T00:59:24.581179+00:00",
+  "requested_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110",
+  "result": "closed",
+  "spans": []
+}

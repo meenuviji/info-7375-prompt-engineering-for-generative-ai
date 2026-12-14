@@ -1,0 +1,39 @@
+# F_controlled_failure: trigger that isolates the URL check (CONTROLLED_FAILURE.md)
+mode: LIVE (URL checks sent)
+gate time (UTC): 2026-12-14T00:59:25.023156+00:00
+tonight's listing: runs/L_20261214T005759Z/raw/greenhouse_datadog_attempt1.body sha256 5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367, fetched 2026-12-14T00:57:59.264079+00:00, run 20261214T005759Z, 405 ids
+memory: data/js4_day2/v2.json (SEEDED from JS4, version 2), Dec 6 body data/js4_day2/greenhouse_datadog_attempt1.body sha256 03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f
+selection rule: ids memory v2 records as listed, sorted by id; first 2 not in tonight's listing (gone) and first 2 in it (control); ids whose text would ESCALATE are passed over; at most 4 ids = at most 4 requests
+
+## Ids
+| id | role | chosen why | memory v2 (Dec 6) | URL status | final HTTP status | closed or open |
+|---|---|---|---|---|---|---|
+| 7452669 | gone | memory v2 says listed on Dec 6; not in tonight's listing; first 2 gone ids by id order (passed over: see below) | {"listing_status": "listed", "url_status": "not_checked", "status": "live", "last_seen": "2026-12-07T00:42:01.091826+00:00"} | closed (status 404) | 404 | closed |
+| 7515110 | gone | memory v2 says listed on Dec 6; not in tonight's listing; first 2 gone ids by id order (passed over: see below) | {"listing_status": "listed", "url_status": "not_checked", "status": "live", "last_seen": "2026-12-07T00:42:01.091826+00:00"} | closed (status 404) | 404 | closed |
+| 1497543 | control | memory v2 says listed on Dec 6; also in tonight's listing; first 2 control ids by id order (passed over: see below) | {"listing_status": "listed", "url_status": "open", "status": "live", "last_seen": "2026-12-07T00:42:01.091826+00:00"} | open | 200 | open |
+| 1694375 | control | memory v2 says listed on Dec 6; also in tonight's listing; first 2 control ids by id order (passed over: see below) | {"listing_status": "listed", "url_status": "open", "status": "live", "last_seen": "2026-12-07T00:42:01.091826+00:00"} | open | 200 | open |
+
+## Gate
+trigger  (SEEDED_trigger,  4 postings): fingerprint 2b35f07aa625ad8e72f6990d42880fa86d0644914f6a011e82a2097a2b599a36
+  verdict: REFUSED URL_CLOSED; produced by: URL check (fresh GET of the posting page)
+  evidence: {"batch_index": 1, "closed": [{"closed_by": "status 404", "final_status": 404, "final_url": "https://careers.datadoghq.com/detail/7452669/?gh_jid=7452669", "id": "7452669", "reason_code": null, "request_time": "2026-12-14T00:59:24.295865+00:00", "result": "closed"}, {"closed_by": "status 404", "final_status": 404, "final_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110", "id": "7515110", "reason_code": null, "request_time": "2026-12-14T00:59:24.581179+00:00", "result": "closed"}], "detail": "rebuild the proposal without the closed postings", "fingerprint": "2b35f07aa625ad8e72f6990d42880fa86d0644914f6a011e82a2097a2b599a36", "now": "2026-12-14T00:59:25.023156+00:00", "postings": 4, "scope": {"board": "datadog", "fetch_date": "2026-12-14", "listing_fetched_at": "2026-12-14T00:57:59.264079+00:00", "run_id": "20261214T005759Z"}}
+recovery (SEEDED_recovery, 2 postings, without closed ids ['7452669', '7515110']): fingerprint 97d2851b202bc6e3b2c119a0f10245c1b1d037ea0195e9470b1c5a8f77fef62c
+  verdict: REFUSED NO_APPROVAL; produced by: other (NO_APPROVAL)
+  evidence: {"batch_index": 1, "detail": "no record in runs/approvals.jsonl has this fingerprint or this scope", "fingerprint": "97d2851b202bc6e3b2c119a0f10245c1b1d037ea0195e9470b1c5a8f77fef62c", "now": "2026-12-14T00:59:25.023156+00:00", "postings": 2, "scope": {"board": "datadog", "fetch_date": "2026-12-14", "listing_fetched_at": "2026-12-14T00:57:59.264079+00:00", "run_id": "20261214T005759Z"}, "unreadable_approval_lines": []}
+fingerprints differ: True
+
+Nothing was approved. Approval is Meena's, by hand: scripts/approve.py --approver ... --batch-file runs/F_controlled_failure/SEEDED_recovery_batch.json --fingerprint <the one above>.
+Prediction check (CONTROLLED_FAILURE.md 'What would prove me wrong'): the trigger verdict is not APPROVED.
+
+## Files
+runs/F_controlled_failure/7452669.body
+runs/F_controlled_failure/7452669.json
+runs/F_controlled_failure/7515110.body
+runs/F_controlled_failure/7515110.json
+runs/F_controlled_failure/1497543.body
+runs/F_controlled_failure/1497543.json
+runs/F_controlled_failure/1694375.body
+runs/F_controlled_failure/1694375.json
+runs/F_controlled_failure/SEEDED_trigger_batch.json
+runs/F_controlled_failure/SEEDED_recovery_batch.json
+runs/F_controlled_failure.txt

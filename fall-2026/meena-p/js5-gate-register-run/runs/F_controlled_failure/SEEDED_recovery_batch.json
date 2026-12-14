@@ -1,0 +1,62 @@
+{
+  "label": "SEEDED_recovery",
+  "note": "SEEDED recovery proposal: the trigger without its closed ids",
+  "batch_index": 1,
+  "batch_count": 1,
+  "scope": {
+    "board": "datadog",
+    "run_id": "20261214T005759Z",
+    "fetch_date": "2026-12-14",
+    "listing_fetched_at": "2026-12-14T00:57:59.264079+00:00"
+  },
+  "postings": [
+    {
+      "id": "1497543",
+      "title": "Commercial Account Executive",
+      "location": "Boston, Massachusetts, USA",
+      "absolute_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543",
+      "pay_span_text": "$65,000—$70,000 USD",
+      "sponsorship_result": "not_stated",
+      "listing_sha256": "5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367"
+    },
+    {
+      "id": "1694375",
+      "title": "Commercial Account Executive",
+      "location": "Denver, Colorado, USA",
+      "absolute_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375",
+      "pay_span_text": "$65,000—$70,000 USD",
+      "sponsorship_result": "not_stated",
+      "listing_sha256": "5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367"
+    }
+  ],
+  "evidence": {
+    "1497543": {
+      "url_check": {
+        "result": "open",
+        "final_status": 200,
+        "final_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543",
+        "requested_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543",
+        "request_time": "2026-12-14T00:59:24.814316+00:00",
+        "date_header": "Sun, 13 Dec 2026 23:25:21 GMT",
+        "reason_code": null
+      },
+      "role": "control"
+    },
+    "1694375": {
+      "url_check": {
+        "result": "open",
+        "final_status": 200,
+        "final_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375",
+        "requested_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375",
+        "request_time": "2026-12-14T00:59:24.915973+00:00",
+        "date_header": "Sun, 13 Dec 2026 23:25:21 GMT",
+        "reason_code": null
+      },
+      "role": "control"
+    }
+  },
+  "listing_bodies": {
+    "5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367": "runs/L_20261214T005759Z/raw/greenhouse_datadog_attempt1.body"
+  },
+  "fingerprint_at_build": "97d2851b202bc6e3b2c119a0f10245c1b1d037ea0195e9470b1c5a8f77fef62c"
+}

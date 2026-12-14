@@ -1,0 +1,107 @@
+{
+  "label": "SEEDED_trigger",
+  "note": "SEEDED trigger proposal (prompts/03_fixes.md item 3): ids picked from JS4 memory v2, bound to tonight's listing fetch time; not filtered by the watchers",
+  "batch_index": 1,
+  "batch_count": 1,
+  "scope": {
+    "board": "datadog",
+    "run_id": "20261214T005759Z",
+    "fetch_date": "2026-12-14",
+    "listing_fetched_at": "2026-12-14T00:57:59.264079+00:00"
+  },
+  "postings": [
+    {
+      "id": "1497543",
+      "title": "Commercial Account Executive",
+      "location": "Boston, Massachusetts, USA",
+      "absolute_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543",
+      "pay_span_text": "$65,000—$70,000 USD",
+      "sponsorship_result": "not_stated",
+      "listing_sha256": "5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367"
+    },
+    {
+      "id": "1694375",
+      "title": "Commercial Account Executive",
+      "location": "Denver, Colorado, USA",
+      "absolute_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375",
+      "pay_span_text": "$65,000—$70,000 USD",
+      "sponsorship_result": "not_stated",
+      "listing_sha256": "5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367"
+    },
+    {
+      "id": "7452669",
+      "title": "Commercial Sales Engineer - Boston",
+      "location": "Boston, Massachusetts, USA",
+      "absolute_url": "https://careers.datadoghq.com/detail/7452669/?gh_jid=7452669",
+      "pay_span_text": "$80,000—$106,000 USD",
+      "sponsorship_result": "not_stated",
+      "listing_sha256": "03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f"
+    },
+    {
+      "id": "7515110",
+      "title": "Strategic Account Executive (Vietnam Market)",
+      "location": "Singapore, Singapore",
+      "absolute_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110",
+      "pay_span_text": null,
+      "sponsorship_result": "not_stated",
+      "listing_sha256": "03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f"
+    }
+  ],
+  "evidence": {
+    "1497543": {
+      "url_check": {
+        "result": "open",
+        "final_status": 200,
+        "final_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543",
+        "requested_url": "https://careers.datadoghq.com/detail/1497543/?gh_jid=1497543",
+        "request_time": "2026-12-14T00:59:24.814316+00:00",
+        "date_header": "Sun, 13 Dec 2026 23:25:21 GMT",
+        "reason_code": null
+      },
+      "role": "control"
+    },
+    "1694375": {
+      "url_check": {
+        "result": "open",
+        "final_status": 200,
+        "final_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375",
+        "requested_url": "https://careers.datadoghq.com/detail/1694375/?gh_jid=1694375",
+        "request_time": "2026-12-14T00:59:24.915973+00:00",
+        "date_header": "Sun, 13 Dec 2026 23:25:21 GMT",
+        "reason_code": null
+      },
+      "role": "control"
+    },
+    "7452669": {
+      "url_check": {
+        "result": "closed",
+        "final_status": 404,
+        "final_url": "https://careers.datadoghq.com/detail/7452669/?gh_jid=7452669",
+        "requested_url": "https://careers.datadoghq.com/detail/7452669/?gh_jid=7452669",
+        "request_time": "2026-12-14T00:59:24.295865+00:00",
+        "date_header": "Mon, 14 Dec 2026 00:59:24 GMT",
+        "closed_by": "status 404",
+        "reason_code": null
+      },
+      "role": "gone"
+    },
+    "7515110": {
+      "url_check": {
+        "result": "closed",
+        "final_status": 404,
+        "final_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110",
+        "requested_url": "https://careers.datadoghq.com/detail/7515110/?gh_jid=7515110",
+        "request_time": "2026-12-14T00:59:24.581179+00:00",
+        "date_header": "Mon, 14 Dec 2026 00:59:24 GMT",
+        "closed_by": "status 404",
+        "reason_code": null
+      },
+      "role": "gone"
+    }
+  },
+  "listing_bodies": {
+    "5ef54cf95e11172e994e60b99f7f201b5c57c0e116980460f444c33a51a90367": "runs/L_20261214T005759Z/raw/greenhouse_datadog_attempt1.body",
+    "03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f": "data/js4_day2/greenhouse_datadog_attempt1.body"
+  },
+  "fingerprint_at_build": "2b35f07aa625ad8e72f6990d42880fa86d0644914f6a011e82a2097a2b599a36"
+}

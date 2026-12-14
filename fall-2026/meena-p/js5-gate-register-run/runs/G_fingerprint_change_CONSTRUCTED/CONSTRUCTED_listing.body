@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": "constructed-control-1",
+      "title": "Junior Data Analyst",
+      "location": {
+        "name": "Austin, Texas, USA"
+      },
+      "absolute_url": "https://example.invalid/constructed/constructed-control-1",
+      "content": "&lt;p&gt;Write SQL and Python and build dashboards in Tableau for the product team.&lt;/p&gt;&lt;p&gt;The annual base salary range for this role is $80,000 - $100,000 USD.&lt;/p&gt;",
+      "constructed": true
+    }
+  ],
+  "meta": {
+    "total": 1
+  },
+  "note": "CONSTRUCTED postings for the JS5 evaluation; not fetched from any board"
+}
